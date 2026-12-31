@@ -172,9 +172,6 @@ const STAND_STORIES = {
   }
 };
 
-/* --------------------------------------------------------------------------
-   2. CHẾ ĐỘ ÁNH SÁNG: BÁO GIẤY 1999 <-> ĐÊM ĐÈN PHA (Buổi 5, 12, 14)
-   -------------------------------------------------------------------------- */
 const themeToggleBtn = document.getElementById("themeToggle");
 const themeToggleLabel = document.getElementById("themeToggleLabel");
 const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
@@ -205,14 +202,11 @@ function initThemeToggle() {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch (err) {
-      // Bỏ qua nếu trình duyệt chặn storage ở chế độ ẩn danh
+
     }
   });
 }
 
-/* --------------------------------------------------------------------------
-   3. THANH TIẾN TRÌNH CUỘN & CUỘN MỞ FORM CHIẾC ÁO ĐỎ (Buổi 12: scroll)
-   -------------------------------------------------------------------------- */
 const scrollProgressBar = document.getElementById("scrollProgressBar");
 const jerseyStage = document.getElementById("jerseyStage");
 const toggleJerseyFormBtn = document.getElementById("toggleJerseyFormBtn");
@@ -232,14 +226,13 @@ function initScrollInteractions() {
     typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll()");
 
   function handleScroll() {
-    // Fallback JS cho thanh tiến trình cuộn khi trình duyệt chưa hỗ trợ scroll()
+
     if (!supportsScrollTimeline && scrollProgressBar) {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
       scrollProgressBar.style.transform = "scaleX(" + ratio + ")";
     }
 
-    // Tự động mở thân chiếc áo đỏ khi người dùng cuộn xuống tới phần form
     if (jerseyStage && !isJerseyManualClosed) {
       const rect = jerseyStage.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.78) {
@@ -260,9 +253,6 @@ function initScrollInteractions() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   4. MÔ PHỎNG TƯỞNG NIỆM MUNICH 15:04 (Buổi 11: setTimeout & clearTimeout)
-   -------------------------------------------------------------------------- */
 const replayMunichBtn = document.getElementById("replayMunichBtn");
 const skipToRebirthBtn = document.getElementById("skipToRebirthBtn");
 const munichTimeDisplay = document.getElementById("munichTimeDisplay");
@@ -339,9 +329,6 @@ function initMunichMemorial() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   5. CAROUSEL: 4 ĐÊM THĂNG TRẦM (Buổi 14: State -> Render + Biên + Auto)
-   -------------------------------------------------------------------------- */
 const slides = document.querySelectorAll("#memoryCarousel .slide");
 const carouselDots = document.querySelectorAll("#carouselDots .dot");
 const slideInfo = document.getElementById("slideInfo");
@@ -432,7 +419,6 @@ function initCarousel() {
     });
   }
 
-  // Tôn trọng tùy chọn giảm chuyển động của người dùng
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReducedMotion) {
     stopAutoSlide();
@@ -441,9 +427,6 @@ function initCarousel() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   6. HỘP KÝ ỨC: LỌC CẢM XÚC + TÌM KIẾM REALTIME + LẬT THẺ 3D (Buổi 11–12)
-   -------------------------------------------------------------------------- */
 const emotionFilterBtns = document.querySelectorAll("#emotionFilters .filter-btn");
 const memorySearchInput = document.getElementById("memorySearch");
 const memoryCards = Array.from(document.querySelectorAll("#memoryGrid .memory-card"));
@@ -489,7 +472,6 @@ function initMemoryArchive() {
     memorySearchInput.addEventListener("input", updateMemoryGrid);
   }
 
-  // Bấm nút "Lật mặt sau" trên mỗi tấm ảnh Polaroid 3D
   memoryCards.forEach((card) => {
     const flipButtons = card.querySelectorAll(".memory-card__flip-btn");
     flipButtons.forEach((btn) => {
@@ -500,9 +482,6 @@ function initMemoryArchive() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   6.5 KHO TỦ ĐỒ CÁC BỘ ÁO ĐẤU MU QUA TỪNG THỜI KỲ (Buổi 11–12)
-   -------------------------------------------------------------------------- */
 const lockerSlots = document.querySelectorAll("#lockerRack .locker-slot");
 const kitModel = document.getElementById("kitModel");
 const kitBadgeImg = document.getElementById("kitBadgeImg");
@@ -584,9 +563,6 @@ function initKitLocker() {
   renderKit("1878");
 }
 
-/* --------------------------------------------------------------------------
-   7. PHÒNG TRƯNG BÀY 3D & 360° VR OLD TRAFFORD + CÚP VÔ ĐỊCH (Buổi 12)
-   -------------------------------------------------------------------------- */
 const showcaseTabs = document.querySelectorAll(".showcase-tab");
 const sketchfabIframe = document.getElementById("sketchfabIframe");
 const sketchfabCaption = document.getElementById("sketchfabCaption");
@@ -664,9 +640,6 @@ function init3DShowcase() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   7.5 ÂM THANH KHÁN ĐÀI ĐÊM THI ĐẤU (Audio Controls)
-   -------------------------------------------------------------------------- */
 const stadiumAudio = document.getElementById("stadiumAudio");
 const ambientAudioBtn = document.getElementById("ambientAudioBtn");
 
@@ -694,10 +667,6 @@ function initStadiumAudio() {
   stadiumAudio.addEventListener("pause", syncAudioButton);
 }
 
-/* --------------------------------------------------------------------------
-   7.6 TRÌNH PHÁT THUYẾT MINH LỊCH SỬ MU NỔI GIỮA MÀN HÌNH (YouTube IFrame API)
-   Video: https://youtu.be/pqJnmBXKT2w
-   -------------------------------------------------------------------------- */
 const YT_AUDIO_VIDEO_ID = "pqJnmBXKT2w";
 const floatingAudio = document.getElementById("floatingAudio");
 const floatingAudioPanel = document.getElementById("floatingAudioPanel");
@@ -769,7 +738,6 @@ function stopYtProgressLoop() {
 function initFloatingYouTubeAudio() {
   if (!floatingAudio) return;
 
-  // Nạp YouTube IFrame Player API
   window.onYouTubeIframeAPIReady = function () {
     ytPlayer = new window.YT.Player("ytAudioPlayer", {
       height: "1",
@@ -882,7 +850,6 @@ function initFloatingYouTubeAudio() {
     });
   }
 
-  // Thu gọn / Mở lại thanh điều khiển nổi
   if (audioCollapseBtn && audioExpandBtn && floatingAudioPanel) {
     audioCollapseBtn.addEventListener("click", () => {
       floatingAudioPanel.classList.add("is-hidden");
@@ -902,9 +869,6 @@ function initFloatingYouTubeAudio() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   8. FORM VALIDATION TRÊN CHIẾC ÁO ĐỎ & CUỐNG VÉ 3D LOCALSTORAGE (Buổi 13–14)
-   -------------------------------------------------------------------------- */
 const memoryForm = document.getElementById("memoryForm");
 const fullNameInput = document.getElementById("fullName");
 const emailInput = document.getElementById("email");
@@ -1051,26 +1015,21 @@ function downloadTicketAsPng(ticket) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  // Nền ngoài đậm để nổi bật vết khuyết cuống vé
   ctx.fillStyle = "#181412";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Thân cuống vé giấy cổ điển
   const pad = 28;
   const w = canvas.width - pad * 2;
   const h = canvas.height - pad * 2;
   ctx.fillStyle = "#f7efe0";
   ctx.fillRect(pad, pad, w, h);
 
-  // Dải tiêu đề đỏ Quỷ Đỏ phía trên
   ctx.fillStyle = "#a31919";
   ctx.fillRect(pad, pad, w, 74);
 
-  // Đường kẻ vàng đồng
   ctx.fillStyle = "#c6953a";
   ctx.fillRect(pad, pad + 74, w, 5);
 
-  // Viền đứt cổ điển bên trong
   ctx.save();
   ctx.strokeStyle = "#a31919";
   ctx.lineWidth = 2;
@@ -1078,7 +1037,6 @@ function downloadTicketAsPng(ticket) {
   ctx.strokeRect(pad + 14, pad + 92, w - 28, h - 106);
   ctx.restore();
 
-  // Đường xé cuống vé bên phải
   const stubX = 740;
   ctx.save();
   ctx.strokeStyle = "#b8a892";
@@ -1090,14 +1048,12 @@ function downloadTicketAsPng(ticket) {
   ctx.stroke();
   ctx.restore();
 
-  // Hai vết khuyết tròn 2 bên cuống vé
   ctx.fillStyle = "#181412";
   ctx.beginPath();
   ctx.arc(pad, canvas.height / 2, 22, 0, Math.PI * 2);
   ctx.arc(pad + w, canvas.height / 2, 22, 0, Math.PI * 2);
   ctx.fill();
 
-  // Chữ trên thanh tiêu đề đỏ
   ctx.fillStyle = "#f5efe6";
   ctx.font = "700 24px Georgia, serif";
   ctx.fillText("MANCHESTER UNITED · OLD TRAFFORD ARCHIVE", pad + 28, pad + 46);
@@ -1108,7 +1064,6 @@ function downloadTicketAsPng(ticket) {
   ctx.fillText(ticket.code, pad + w - 28, pad + 46);
   ctx.textAlign = "left";
 
-  // Nội dung chính bên trái
   ctx.fillStyle = "#a31919";
   ctx.font = "700 15px sans-serif";
   ctx.fillText("MATCHDAY MEMORY PASS · EST. 1878", pad + 32, 148);
@@ -1123,7 +1078,6 @@ function downloadTicketAsPng(ticket) {
   ctx.fillText("Bậc cảm xúc: " + ticket.mood, pad + 32, 264);
   ctx.fillText("Liên hệ: " + ticket.phone + " · " + ticket.email, pad + 32, 294);
 
-  // Hộp trích dẫn ký ức
   ctx.fillStyle = "#ede2ce";
   ctx.fillRect(pad + 32, 320, 650, 128);
   ctx.fillStyle = "#a31919";
@@ -1133,7 +1087,6 @@ function downloadTicketAsPng(ticket) {
   ctx.font = "italic 19px Georgia, serif";
   drawWrappedText(ctx, "“" + ticket.note + "”", pad + 52, 356, 610, 28, 3);
 
-  // Phần cuống bên phải + dấu mộc đỏ-vàng
   ctx.save();
   ctx.translate(875, 255);
   ctx.rotate(-0.14);
@@ -1156,7 +1109,6 @@ function downloadTicketAsPng(ticket) {
   ctx.fillText("Lưu lúc " + ticket.savedAt, 875, 385);
   ctx.fillText("THEATRE OF DREAMS", 875, 412);
 
-  // Xuất file PNG tải trực tiếp về máy
   const link = document.createElement("a");
   const safeCode = ticket.code.replace(/[^a-zA-Z0-9-]/g, "");
   link.download = "ve-old-trafford-" + safeCode + ".png";
@@ -1172,7 +1124,6 @@ function loadTicketFromStorage() {
     return;
   }
 
-  // Luôn kiểm tra null trước khi JSON.parse (Buổi 14)
   if (!raw) return;
 
   try {
@@ -1188,8 +1139,6 @@ function loadTicketFromStorage() {
 function initJerseyForm() {
   if (!memoryForm) return;
 
-  // Realtime chuẩn UX (Modern Web Guidance + Buổi 13):
-  // Kiểm tra khi rời ô (blur) và tự xóa lỗi ngay khi người dùng sửa đúng (input/change)
   const fieldValidators = [
     { el: fullNameInput, validate: validateFullName, event: "input" },
     { el: emailInput, validate: validateEmail, event: "input" },
@@ -1209,7 +1158,6 @@ function initJerseyForm() {
     });
   });
 
-  // Kiểm tra lại toàn bộ khi submit (Buổi 13: người dùng có thể bấm gửi khi chưa gõ gì)
   memoryForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -1242,7 +1190,7 @@ function initJerseyForm() {
     try {
       localStorage.setItem(TICKET_STORAGE_KEY, JSON.stringify(ticketData));
     } catch (err) {
-      // Vẫn hiển thị cuống vé kể cả khi trình duyệt chặn storage
+
     }
 
     renderSavedTicket(ticketData);
@@ -1278,9 +1226,6 @@ function initJerseyForm() {
   loadTicketFromStorage();
 }
 
-/* --------------------------------------------------------------------------
-   KHỞI CHẠY TOÀN BỘ ỨNG DỤNG (Thứ tự chuẩn Buổi 14: Chọn -> Hàm -> Gọi hàm)
-   -------------------------------------------------------------------------- */
 initThemeToggle();
 initScrollInteractions();
 initMunichMemorial();

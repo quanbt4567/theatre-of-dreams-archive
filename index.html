@@ -9,7 +9,6 @@
   <meta name="description"
     content="Hành trình ký ức thăng trầm của Manchester United tại Old Trafford: từ nỗi đau Munich 1958, hồi sinh Wembley 1968, cú ăn ba 1999 đến chiếc áo đỏ lưu giữ kỷ niệm.">
 
-  <!-- Ngăn nháy giao diện khi đọc chế độ Sáng/Tối từ localStorage -->
   <script>
     (function () {
       try {
@@ -73,9 +72,6 @@
   </header>
 
   <main id="main-content">
-    <!-- =========================================================
-         KHUNG 0 — HERO: ĐƯỜNG HẦM STRETFORD END (HOÀI NIỆM & CHỜ ĐỢI)
-         ========================================================= -->
     <section id="hero" class="hero">
       <img src="assets/images/hero-old-trafford.jpg" alt="Toàn cảnh sân vận động Old Trafford rực đỏ trong ngày thi đấu"
         class="hero__bg" width="1280" height="960" fetchpriority="high">
@@ -125,12 +121,7 @@
       </a>
     </section>
 
-    <!-- =========================================================
-         KHUNG 1 — MUNICH 1958 -> WEMBLEY 1968 (LẶNG NGƯỜI & TÁI SINH)
-         Mô phỏng Tưởng niệm 15:04 trang trọng (JS setTimeout Buổi 11)
-         ========================================================= -->
     <section id="munich" class="chapter chapter--ash">
-      <!-- Lớp tuyết rơi trang trọng chỉ kích hoạt khi tái hiện khoảnh khắc 15:04 -->
       <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
       <div class="container">
@@ -144,7 +135,6 @@
         </div>
 
         <div class="munich-stage">
-          <!-- Bảng đồng hồ & mô phỏng tưởng niệm chuyến bay BEA 609 -->
           <div class="munich-memorial" id="munichMemorial">
             <div class="munich-clock-box">
               <div class="munich-clock-box__meta">
@@ -187,7 +177,6 @@
               </div>
             </div>
 
-            <!-- Bức tường tưởng niệm 8 cầu thủ Busby Babes -->
             <div class="babes-tribute" id="babesTribute">
               <h3 class="babes-tribute__title">Hoa Của Manchester — 8 Người Con Busby Babes</h3>
               <ul class="babes-list">
@@ -207,7 +196,6 @@
             </div>
           </div>
 
-          <!-- Hai khung ảnh lịch sử đối xứng: 1958 Munich vs 1968 Hồi sinh -->
           <div class="heritage-pair" id="rebirthBlock">
             <figure class="vintage-frame vintage-frame--mono">
               <div class="vintage-frame__media">
@@ -236,7 +224,6 @@
               </figcaption>
             </figure>
           </div>
-          <!-- Phim tư liệu gốc 1958 (Public Domain Universal Newsreel 10/02/1958) -->
           <div class="archive-film">
             <div class="archive-film__player">
               <video
@@ -269,9 +256,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KHUNG 2 — CAROUSEL: 4 ĐÊM THĂNG TRẦM
-         ========================================================= -->
     <section id="moments" class="chapter chapter--floodlight">
       <div class="container">
         <div class="section-head section-head--light">
@@ -294,7 +278,6 @@
           </div>
 
           <div class="projector__viewport">
-            <!-- Slide 0 -->
             <article class="slide slide--active" data-clock="WEMBLEY · 29/05/1968" data-mood="Hồi sinh">
               <div class="slide__media">
                 <img src="assets/images/united-trinity.jpg"
@@ -313,7 +296,6 @@
               </div>
             </article>
 
-            <!-- Slide 1 -->
             <article class="slide" data-clock="CAMP NOU · 90+1' & 90+3'" data-mood="Vỡ òa">
               <div class="slide__media">
                 <img src="assets/images/museum-silverware.jpg"
@@ -331,7 +313,6 @@
               </div>
             </article>
 
-            <!-- Slide 2 -->
             <article class="slide" data-clock="MOSCOW · ĐÊM MƯA 2008" data-mood="Nghẹt thở">
               <div class="slide__media">
                 <img src="assets/images/night-floodlights.jpg"
@@ -350,7 +331,6 @@
               </div>
             </article>
 
-            <!-- Slide 3 -->
             <article class="slide" data-clock="OLD TRAFFORD · 12/05/2013" data-mood="Chia ly & Tiếc nuối">
               <div class="slide__media">
                 <img src="assets/images/ferguson-stand.jpg"
@@ -388,10 +368,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KHUNG 3 — HỘP KÝ ỨC THĂNG TRẦM (GRID + FILTER + 3D FLIP CARD)
-         Buổi 7 Grid & Responsive, Buổi 8 3D transform, Buổi 11-12 Filter/Search
-         ========================================================= -->
     <section id="memory-box" class="chapter chapter--paper">
       <div class="container">
         <div class="section-head">
@@ -403,7 +379,6 @@
           </p>
         </div>
 
-        <!-- Thanh lọc & tìm kiếm ngữ nghĩa <search> (Modern Web Guidance + Buổi 12) -->
         <search class="archive-toolbar" aria-label="Lọc và tìm kiếm kỷ vật ký ức">
           <div class="filter-group" id="emotionFilters" role="group" aria-label="Lọc theo bậc cảm xúc">
             <button type="button" class="filter-btn filter-btn--active" data-emotion="all">Tất cả thăng trầm</button>
@@ -424,9 +399,7 @@
           Đang mở 6 / 6 mảnh ký ức trong hộp lưu trữ
         </p>
 
-        <!-- Lưới 6 thẻ Polaroid 3D lật mặt (Mobile 1 cột -> Tablet 2 cột -> Desktop 3 cột) -->
         <div class="memory-grid" id="memoryGrid">
-          <!-- Card 1 -->
           <article class="memory-card" data-emotion="sorrow"
             data-keywords="munich 1958 dong ho duong ham busby babes buon lang nguoi">
             <div class="memory-card__inner">
@@ -456,7 +429,6 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
           <article class="memory-card" data-emotion="joy"
             data-keywords="1999 cu an ba champions league huy chuong camp nou vui vo oa">
             <div class="memory-card__inner">
@@ -486,7 +458,6 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
           <article class="memory-card" data-emotion="pride"
             data-keywords="ryan giggs ao dau class of 92 bao tang so 11 kieu hanh">
             <div class="memory-card__inner">
@@ -516,7 +487,6 @@
             </div>
           </article>
 
-          <!-- Card 4 -->
           <article class="memory-card" data-emotion="joy"
             data-keywords="stretford end khan dai co dong vien old trafford vui vo oa">
             <div class="memory-card__inner">
@@ -545,7 +515,6 @@
             </div>
           </article>
 
-          <!-- Card 5 -->
           <article class="memory-card" data-emotion="sorrow"
             data-keywords="sir alex ferguson tuong 2013 chia ly buon nuoc mat">
             <div class="memory-card__inner">
@@ -575,7 +544,6 @@
             </div>
           </article>
 
-          <!-- Card 6 -->
           <article class="memory-card" data-emotion="pride"
             data-keywords="east stand old trafford champions league dem den pha kieu hanh">
             <div class="memory-card__inner">
@@ -612,10 +580,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KHUNG 3.5 — KHO TỦ ĐỒ CÁC BỘ ÁO ĐẤU MU QUA TỪNG THỜI KỲ (1878–2008)
-         Lịch sử màu áo & Cách chế tác từng thời đại (Array/Object Buổi 11 + DOM Buổi 12)
-         ========================================================= -->
     <section id="kit-locker" class="chapter chapter--ash">
       <div class="container">
         <div class="section-head section-head--light">
@@ -628,7 +592,6 @@
           </p>
         </div>
 
-        <!-- Thanh chọn 6 ngăn tủ đồ -->
         <div class="locker-rack" id="lockerRack" role="tablist"
           aria-label="Chọn bộ áo đấu Manchester United theo thời kỳ">
           <button type="button" class="locker-slot locker-slot--active" role="tab" aria-selected="true" data-kit="1878">
@@ -663,13 +626,11 @@
           </button>
         </div>
 
-        <!-- Khung trưng bày chiếc áo đang mở + Hồ sơ lịch sử & cách tạo ra -->
         <div class="locker-showcase">
           <div class="locker-cabinet">
             <span class="locker-cabinet__hanger" aria-hidden="true"></span>
 
             <div class="kit-full kit-model--1878" id="kitModel" aria-hidden="true">
-              <!-- Phần áo đấu -->
               <div class="kit-model">
                 <div class="kit-model__collar"></div>
                 <div class="kit-model__sleeve kit-model__sleeve--left"></div>
@@ -684,7 +645,6 @@
                 </div>
               </div>
 
-              <!-- Quần & Tất kiểu Full Kit Wikipedia -->
               <div class="kit-shorts">
                 <span class="kit-shorts__leg kit-shorts__leg--left"></span>
                 <span class="kit-shorts__leg kit-shorts__leg--right"></span>
@@ -744,11 +704,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KHUNG 4 — PHÒNG 3D NHÀ HÁT & CÚP TRUYỀN THỐNG
-         Mặc định mở mô hình 3D thật Old Trafford (Sketchfab) kèm câu chuyện 4 khán đài,
-         chuyển tab sang Cúp Premier League 3D, Cúp C1 3D, hoặc Sơ đồ CSS 3D chạy offline.
-         ========================================================= -->
     <section id="showcase-3d" class="chapter chapter--floodlight">
       <div class="container">
         <div class="section-head section-head--light">
@@ -786,7 +741,6 @@
         </div>
 
         <div class="stadium-layout">
-          <!-- CỘT TRÁI: TRÌNH XEM 3D & TOÀN CẢNH 360° MẶT SÂN (GOOGLE STREET VIEW) -->
           <div class="showcase-stage">
             <div class="showcase-panel" id="sketchfabPanel">
               <div class="sketchfab-frame">
@@ -803,7 +757,6 @@
             </div>
           </div>
 
-          <!-- CỘT PHẢI: THUYẾT MINH 4 KHÁN ĐÀI & DANH HIỆU -->
           <aside class="stand-story" aria-live="polite">
             <p class="stand-story__tag" id="standTag">Khán đài phía Bắc · 26.000 chỗ</p>
             <h3 class="stand-story__title" id="standTitle">Sir Alex Ferguson Stand</h3>
@@ -827,9 +780,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KHUNG 5 — TIẾNG VỌNG TỪ KHÁN ĐÀI (BUỔI 8: :nth-child, ::before, ::after)
-         ========================================================= -->
     <section id="echoes" class="chapter chapter--crimson">
       <div class="container">
         <div class="section-head section-head--light">
@@ -837,7 +787,6 @@
           <h2 class="section-title section-title--light">Âm thanh, thước phim &amp; những câu nói bất hủ</h2>
         </div>
 
-        <!-- Băng ghi âm không khí khán đài & Thước phim sân cỏ Quỷ Đỏ -->
         <div class="media-gallery">
           <article class="audio-deck">
             <div class="audio-deck__head">
@@ -921,10 +870,6 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         KHUNG 6 — CHIẾC ÁO ĐỎ BAY PHẬP PHỒNG (SCROLL-REVEAL FORM + LOCALSTORAGE)
-         Buổi 8 @keyframes, Buổi 12 scroll/DOM, Buổi 13 Form Validation, Buổi 14 LocalStorage
-         ========================================================= -->
     <section id="jersey-register" class="chapter chapter--paper">
       <div class="container">
         <div class="section-head">
@@ -938,23 +883,18 @@
         </div>
 
         <div class="jersey-layout">
-          <!-- CHIẾC ÁO ĐỎ RETRO CÓ LOGO MU Ở ĐỈNH GIỮA & HIỆU ỨNG BAY PHẬP PHỒNG -->
           <div class="jersey-stage" id="jerseyStage">
             <div class="jersey-wrapper" id="jerseyWrapper">
-              <!-- Cổ áo dựng retro trắng-đen kiểu 1999 -->
               <div class="jersey__collar" aria-hidden="true">
                 <span class="jersey__collar-flap jersey__collar-flap--left"></span>
                 <span class="jersey__collar-flap jersey__collar-flap--right"></span>
                 <span class="jersey__neck-v"></span>
               </div>
 
-              <!-- Hai tay áo viền trắng-đen -->
               <div class="jersey__sleeve jersey__sleeve--left" aria-hidden="true"></div>
               <div class="jersey__sleeve jersey__sleeve--right" aria-hidden="true"></div>
 
-              <!-- Thân áo vải đỏ kẻ sọc dọc retro + hiệu ứng sóng gió -->
               <div class="jersey__body">
-                <!-- Logo Newton Heath L&YR F.C. (MU thời kỳ đầu 1878) đặt chính giữa đỉnh áo -->
                 <div class="jersey__crest-header">
                   <img src="assets/images/newton-heath-1878.png"
                     alt="Huy hiệu cổ điển Newton Heath L&amp;YR F.C. 1878 — tiền thân Manchester United"
@@ -967,7 +907,6 @@
                   </button>
                 </div>
 
-                <!-- Phần Form mở ra khi cuộn xuống (hoặc khi bấm nút) -->
                 <div class="jersey__form-wrap" id="memoryFormWrap">
                   <form id="memoryForm" class="jersey-form" novalidate aria-labelledby="formHeading">
                     <h3 id="formHeading" class="jersey-form__heading">Ghi tên bạn lên màu áo đỏ</h3>
@@ -1045,7 +984,6 @@
             </div>
           </div>
 
-          <!-- CUỐNG VÉ 3D LẬT 2 MẶT LƯU TRONG LOCALSTORAGE (F5 VẪN CÒN) -->
           <aside class="ticket-column">
             <div class="ticket-placeholder" id="ticketPlaceholder">
               <p class="ticket-placeholder__badge">Quầy in vé Old Trafford</p>
@@ -1063,7 +1001,6 @@
             <div class="ticket-result is-hidden" id="ticketResult" role="status" aria-live="polite">
               <div class="ticket-3d" id="ticket3D">
                 <div class="ticket-3d__inner">
-                  <!-- Mặt trước cuống vé -->
                   <div class="ticket-3d__face ticket-3d__face--front">
                     <div class="ticket__head">
                       <span class="ticket__club">MANCHESTER UNITED · OLD TRAFFORD</span>
@@ -1091,7 +1028,6 @@
                     <p class="ticket__note" id="ticketNote"></p>
                   </div>
 
-                  <!-- Mặt sau cuống vé -->
                   <div class="ticket-3d__face ticket-3d__face--back">
                     <span class="ticket__stamp">OLD TRAFFORD<br>VERIFIED</span>
                     <p class="ticket__back-quote">
@@ -1115,9 +1051,7 @@
     </section>
   </main>
 
-  <!-- Trình phát âm thanh thuyết minh nổi giữa cuối màn hình (YouTube IFrame API) -->
   <aside class="floating-audio" id="floatingAudio" aria-label="Trình phát thuyết minh Lịch sử Manchester United">
-    <!-- Khung YouTube ẩn giữ luồng audio (không dùng display:none để API khởi tạo ổn định) -->
     <div class="floating-audio__yt-host" aria-hidden="true">
       <div id="ytAudioPlayer"></div>
     </div>
@@ -1159,7 +1093,6 @@
     </button>
   </aside>
 
-  <!-- Nút Back-to-top fixed (Buổi 5) -->
   <a href="#hero" class="back-to-top" id="backToTop" aria-label="Quay về đầu trang">↑</a>
 
   <footer class="site-footer">

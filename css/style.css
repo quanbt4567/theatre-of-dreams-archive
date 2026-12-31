@@ -1,19 +1,6 @@
-/* ==========================================================================
-   THEATRE OF DREAMS ARCHIVE — STYLE SYSTEM
-   Cấu trúc 4 tầng chuẩn:
-   1. Nền tảng (:root tokens, dark theme tokens, reset, base)
-   2. Linh kiện chung (BEM: container, buttons, badges, section-head)
-   3. Sections (Header, Hero, Munich 1958, Carousel, Memory Grid, 3D, Echoes, Jersey Form & Ticket, Footer)
-   4. Responsive (Mobile-first @media min-width tăng dần gom cuối file)
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   1. NỀN TẢNG: :root TOKENS & RESET
-   -------------------------------------------------------------------------- */
 :root {
   color-scheme: light dark;
 
-  /* Bảng màu báo giấy Matchday cổ điển (Light mặc định) */
   --color-paper: #f3ece1;
   --color-paper-alt: #e8decb;
   --color-surface: #fbf7f0;
@@ -21,14 +8,12 @@
   --color-muted: #5a5047;
   --color-border: #d5c8b4;
 
-  /* Màu bản sắc Quỷ Đỏ & Vàng Đồng danh hiệu */
   --color-red: #a31919;
   --color-red-dark: #741010;
   --color-red-deep: #3d0c0c;
   --color-gold: #c6953a;
   --color-gold-bright: #e0b357;
 
-  /* Không khí từng chương cảm xúc */
   --color-ash: #1c1b1a;
   --color-ash-panel: #272524;
   --color-night: #120f0e;
@@ -40,12 +25,10 @@
   --color-pitch: #1f5c35;
   --color-pitch-stripe: #266b3f;
 
-  /* Typography */
   --font-display: "Lora", Georgia, serif;
   --font-condensed: "Oswald", Impact, sans-serif;
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
 
-  /* Nhịp khoảng cách & Bo góc */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
@@ -56,19 +39,16 @@
   --radius-lg: 16px;
   --container-max: 1160px;
 
-  /* Thang phân tầng Z-index chuẩn Buổi 5 */
   --z-base: 0;
   --z-badge: 10;
   --z-header: 100;
   --z-progress: 120;
   --z-floating: 1000;
 
-  /* Biến điều khiển góc xoay mô hình Sân Old Trafford 3D */
   --stadium-rx: 56deg;
   --stadium-rz: -32deg;
 }
 
-/* Chế độ Đêm Đèn Pha Old Trafford (đổi toàn trang chỉ qua biến :root — Buổi 5) */
 :root[data-theme="dark"] {
   --color-paper: #161311;
   --color-paper-alt: #211c19;
@@ -156,7 +136,6 @@ ol {
   outline-offset: 3px;
 }
 
-/* Tiện ích ẩn trực quan nhưng giữ lại cho trình đọc màn hình */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -183,9 +162,6 @@ ol {
   border-radius: var(--radius-sm);
 }
 
-/* --------------------------------------------------------------------------
-   2. LINH KIỆN CHUNG (BEM)
-   -------------------------------------------------------------------------- */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -247,7 +223,6 @@ ol {
   color: var(--color-light-text);
 }
 
-/* Gạch chân vàng trượt trái -> phải khi hover (Buổi 8 ::after) */
 .section-title::after {
   content: "";
   position: absolute;
@@ -274,7 +249,6 @@ ol {
   color: var(--color-light-muted);
 }
 
-/* Nút bấm chuẩn chạm >= 44px */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -377,7 +351,6 @@ ol {
   color: var(--color-red);
 }
 
-/* Badge gắn góc ảnh (Buổi 5: Cha relative - Con absolute) */
 .card-badge {
   position: absolute;
   top: 12px;
@@ -406,11 +379,6 @@ ol {
   border: 1px solid rgba(245, 239, 230, 0.28);
 }
 
-/* --------------------------------------------------------------------------
-   3. SECTIONS
-   -------------------------------------------------------------------------- */
-
-/* --- Thanh tiến trình cuộn trang (Modern Web Guidance scroll() + JS fallback) --- */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -443,7 +411,6 @@ ol {
   }
 }
 
-/* --- Header Sticky --- */
 .site-header {
   position: sticky;
   top: 0;
@@ -556,7 +523,6 @@ ol {
   background-color: var(--color-gold-bright);
 }
 
-/* --- KHUNG 0: HERO --- */
 .hero {
   position: relative;
   min-height: 88vh;
@@ -672,7 +638,6 @@ ol {
   transform: rotate(45deg);
 }
 
-/* --- KHUNG 1: MUNICH 1958 -> WEMBLEY 1968 --- */
 .snow-layer {
   position: absolute;
   inset: 0;
@@ -898,7 +863,6 @@ ol {
   color: var(--color-light-muted);
 }
 
-/* Phim tư liệu gốc 1958 trong Chương I */
 .archive-film {
   display: grid;
   grid-template-columns: 1fr;
@@ -952,7 +916,6 @@ ol {
   color: var(--color-light-muted);
 }
 
-/* --- KHUNG 2: CAROUSEL MÁY CHIẾU 4 ĐÊM THĂNG TRẦM --- */
 .projector {
   background-color: var(--color-night-panel);
   border: 1px solid rgba(198, 149, 58, 0.35);
@@ -1108,7 +1071,6 @@ ol {
   color: var(--color-light-text);
 }
 
-/* --- KHUNG 3: HỘP KÝ ỨC THĂNG TRẦM (GRID + FILTER + 3D FLIP POLAROID) --- */
 .archive-toolbar {
   display: flex;
   flex-direction: column;
@@ -1164,7 +1126,6 @@ ol {
   gap: var(--space-md);
 }
 
-/* Thẻ Polaroid 3D lật 2 mặt (perspective + preserve-3d) */
 .memory-card {
   perspective: 1100px;
   min-height: 390px;
@@ -1294,7 +1255,6 @@ ol {
   color: var(--color-muted);
 }
 
-/* --- KHUNG 3.5: KHO TỦ ĐỒ CÁC BỘ ÁO ĐẤU MU QUA TỪNG THỜI KỲ --- */
 .locker-rack {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1405,7 +1365,6 @@ ol {
   margin-bottom: -4px;
 }
 
-/* Bộ Full Kit kiểu Wikipedia (Áo + Quần + Tất) */
 .kit-full {
   display: flex;
   flex-direction: column;
@@ -1451,7 +1410,6 @@ ol {
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
-/* Màu quần & tất chính xác theo từng thời kỳ (chuẩn Wikipedia) */
 .kit-model--1878 .kit-shorts__leg {
   background-color: #f5efe6;
 }
@@ -1592,7 +1550,6 @@ ol {
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
 }
 
-/* 6 Biến thể màu sắc & họa tiết áo đấu theo từng thời kỳ */
 .kit-model--1878 .kit-model__torso {
   background-image: linear-gradient(90deg, #165b33 50%, #e0b338 50%);
 }
@@ -1797,7 +1754,6 @@ ol {
   color: var(--color-light-text);
 }
 
-/* --- KHUNG 4: MÔ HÌNH 3D OLD TRAFFORD (CSS THUẦN) & SKETCHFAB CÚP 3D --- */
 .showcase-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1864,7 +1820,6 @@ ol {
   transition: none;
 }
 
-/* Mặt sân cỏ kẻ sọc Old Trafford */
 .stadium-pitch {
   position: absolute;
   inset: 0;
@@ -1916,7 +1871,6 @@ ol {
   border-right: 0;
 }
 
-/* 4 Khán đài dựng nổi 3D */
 .stand {
   position: absolute;
   border: 2px solid var(--color-gold);
@@ -1980,7 +1934,6 @@ ol {
   transform: translateY(-100%) rotateZ(90deg) rotateX(-64deg);
 }
 
-/* 4 Cột đèn pha 4 góc sân */
 .floodlight {
   position: absolute;
   width: 10px;
@@ -2117,7 +2070,6 @@ ol {
   color: var(--color-light-text);
 }
 
-/* Khung nhúng Sketchfab 3D */
 .sketchfab-frame {
   position: relative;
   z-index: 1;
@@ -2150,7 +2102,6 @@ ol {
   color: var(--color-light-muted);
 }
 
-/* --- KHUNG 5: TIẾNG VỌNG TỪ KHÁN ĐÀI (ÂM THANH, VIDEO & TRÍCH DẪN) --- */
 .media-gallery {
   display: grid;
   grid-template-columns: 1fr;
@@ -2287,7 +2238,6 @@ ol {
   color: var(--color-light-muted);
 }
 
-/* --- KHUNG 6: CHIẾC ÁO ĐỎ BAY PHẬP PHỒNG + FORM VALIDATION + CUỐNG VÉ 3D --- */
 .jersey-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -2307,7 +2257,6 @@ ol {
   transform-origin: top center;
 }
 
-/* Cổ áo dựng retro trắng-đen kiểu 1999 */
 .jersey__collar {
   position: relative;
   width: 170px;
@@ -2347,7 +2296,6 @@ ol {
   transform: translateX(-50%) rotate(45deg);
 }
 
-/* Hai tay áo đỏ viền trắng-đen */
 .jersey__sleeve {
   display: none;
   position: absolute;
@@ -2372,7 +2320,6 @@ ol {
   border-radius: 0 24px 10px 8px;
 }
 
-/* Thân áo vải đỏ kẻ sọc dọc retro */
 .jersey__body {
   position: relative;
   z-index: 2;
@@ -2391,7 +2338,6 @@ ol {
   overflow: hidden;
 }
 
-/* Vệt ánh sáng lướt qua vải áo khi bay phập phồng */
 .jersey__body::after {
   content: "";
   position: absolute;
@@ -2442,7 +2388,6 @@ ol {
   cursor: pointer;
 }
 
-/* Form trên thân áo: ban đầu khép gọn, cuộn xuống thêm .is-revealed sẽ mở ra mượt mà */
 .jersey__form-wrap {
   max-height: 0;
   opacity: 0;
@@ -2536,7 +2481,6 @@ select.form-field__input {
   color: var(--color-error-light);
 }
 
-/* Cột Cuống Vé 3D Matchday */
 .ticket-placeholder {
   padding: var(--space-md);
   background-color: var(--color-surface);
@@ -2574,7 +2518,6 @@ select.form-field__input {
   filter: sepia(20%);
 }
 
-/* Cuống vé 3D lật 2 mặt (khuyết tròn 2 bên bằng ::before / ::after — Buổi 8) */
 .ticket-3d {
   perspective: 1100px;
   min-height: 360px;
@@ -2720,7 +2663,6 @@ select.form-field__input {
   gap: 0.6rem;
 }
 
-/* --- Trình phát âm thanh thuyết minh nổi giữa màn hình (Buổi 5: position fixed + translateX) --- */
 .floating-audio {
   position: fixed;
   bottom: 16px;
@@ -2895,7 +2837,6 @@ select.form-field__input {
   width: auto;
 }
 
-/* --- Back to top & Footer --- */
 .back-to-top {
   position: fixed;
   right: 16px;
@@ -2940,9 +2881,6 @@ select.form-field__input {
   margin-bottom: 0.3rem;
 }
 
-/* --------------------------------------------------------------------------
-   ANIMATIONS TÔN TRỌNG prefers-reduced-motion (Modern Web Guidance + Buổi 8)
-   -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes pulseDot {
     0%, 100% { transform: scale(1); opacity: 1; }
@@ -2959,7 +2897,6 @@ select.form-field__input {
     to { transform: rotateX(var(--stadium-rx)) rotateZ(360deg); }
   }
 
-  /* Hiệu ứng chiếc áo đỏ bay phập phồng trong gió Old Trafford */
   @keyframes jerseyFlutter {
     0%, 100% {
       transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0);
@@ -3001,16 +2938,12 @@ select.form-field__input {
     animation: fabricSheen 5.2s ease-in-out infinite;
   }
 
-  /* Dịu chuyển động khi người dùng di chuột hoặc đang nhập form */
   .jersey-wrapper:hover,
   .jersey-wrapper:focus-within {
     animation-play-state: paused;
   }
 }
 
-/* --------------------------------------------------------------------------
-   4. RESPONSIVE — MOBILE-FIRST (@media min-width tăng dần gom cuối file)
-   -------------------------------------------------------------------------- */
 @media (min-width: 768px) {
   .container {
     padding: 0 var(--space-md);
@@ -3171,7 +3104,6 @@ select.form-field__input {
   }
 }
 
-/* Trạng thái ẩn đặt cuối file để luôn thắng các rule display của component (Buổi 3: Thứ tự CSS) */
 .is-hidden,
 [hidden] {
   display: none;
