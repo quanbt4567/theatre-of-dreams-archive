@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Nhà Hát Của Những Giấc Mơ | Bảo Tàng Ký Ức Manchester United</title>
+  <meta name="description"
+    content="Hành trình ký ức thăng trầm của Manchester United tại Old Trafford: từ nỗi đau Munich 1958, hồi sinh Wembley 1968, cú ăn ba 1999 đến chiếc áo đỏ lưu giữ kỷ niệm.">
+
+  <!-- Ngăn nháy giao diện khi đọc chế độ Sáng/Tối từ localStorage -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mu-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.dataset.theme = saved;
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = saved;
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,600;0,700;1,500;1,600&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Bỏ qua đến hành trình ký ức</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand">
+        <img src="assets/images/newton-heath-1878.png" alt="Logo Newton Heath L&amp;YR F.C. 1878" class="brand__crest"
+          width="38" height="50">
+        <span class="brand__text">
+          <span class="brand__title">Old Trafford Archive</span>
+          <span class="brand__sub">Newton Heath 1878 · Quỷ Đỏ Thành Man</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <ul class="site-nav__list">
+          <li><a href="#munich" class="site-nav__link">1958–1968</a></li>
+          <li><a href="#moments" class="site-nav__link">Thăng trầm</a></li>
+          <li><a href="#memory-box" class="site-nav__link">Hộp ký ức</a></li>
+          <li><a href="#kit-locker" class="site-nav__link">Tủ áo đấu</a></li>
+          <li><a href="#showcase-3d" class="site-nav__link">Nhà Hát 3D</a></li>
+          <li><a href="#jersey-register" class="site-nav__link">Ghi danh</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" id="themeToggle"
+          aria-label="Chuyển đổi chế độ ánh sáng Báo Giấy và Đêm Đèn Pha">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span class="theme-toggle__label" id="themeToggleLabel">Đêm Đèn Pha</span>
+        </button>
+        <a href="#jersey-register" class="btn btn--primary btn--sm site-header__cta">Ghi danh ký ức</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         KHUNG 0 — HERO: ĐƯỜNG HẦM STRETFORD END (HOÀI NIỆM & CHỜ ĐỢI)
+         ========================================================= -->
+    <section id="hero" class="hero">
+      <img src="assets/images/hero-old-trafford.jpg" alt="Toàn cảnh sân vận động Old Trafford rực đỏ trong ngày thi đấu"
+        class="hero__bg" width="1280" height="960" fetchpriority="high">
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="hero__date">Old Trafford, Manchester · Lưu trữ 1878 – Nay</p>
+        <h1 class="hero__title">Nhà Hát Của Những Giấc Mơ</h1>
+        <p class="hero__lead">
+          Bước qua đường hầm Stretford End để đi ngược thời gian qua từng bậc cảm xúc của Quỷ Đỏ Thành Man — nơi có nước
+          mắt tuyết rơi Munich 1958, đêm vỡ òa phút 90+3 tại Camp Nou, những mùa giải gập ghềnh tiếc nuối và một tình
+          yêu không bao giờ tắt.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#munich" class="btn btn--primary">Bước vào dòng ký ức</a>
+          <a href="#showcase-3d" class="btn btn--ghost">Khám phá Nhà Hát 3D</a>
+        </div>
+
+        <ol class="mood-strip" aria-label="Năm cung bậc cảm xúc của hành trình">
+          <li class="mood-strip__item">
+            <span class="mood-strip__year">1958</span>
+            <span class="mood-strip__mood">Lặng người</span>
+          </li>
+          <li class="mood-strip__item">
+            <span class="mood-strip__year">1968</span>
+            <span class="mood-strip__mood">Hồi sinh</span>
+          </li>
+          <li class="mood-strip__item">
+            <span class="mood-strip__year">1999</span>
+            <span class="mood-strip__mood">Vỡ òa</span>
+          </li>
+          <li class="mood-strip__item">
+            <span class="mood-strip__year">2013</span>
+            <span class="mood-strip__mood">Chia ly</span>
+          </li>
+          <li class="mood-strip__item">
+            <span class="mood-strip__year">Hôm nay</span>
+            <span class="mood-strip__mood">Giữ lửa</span>
+          </li>
+        </ol>
+      </div>
+
+      <a href="#munich" class="hero__cue" aria-label="Cuộn xuống chương đầu tiên">
+        <span class="hero__cue-line" aria-hidden="true"></span>
+        <span>Cuộn để bước vào ký ức</span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 1 — MUNICH 1958 -> WEMBLEY 1968 (LẶNG NGƯỜI & TÁI SINH)
+         Mô phỏng Tưởng niệm 15:04 trang trọng (JS setTimeout Buổi 11)
+         ========================================================= -->
+    <section id="munich" class="chapter chapter--ash">
+      <!-- Lớp tuyết rơi trang trọng chỉ kích hoạt khi tái hiện khoảnh khắc 15:04 -->
+      <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="chapter-meta">Chương I · Lặng người &amp; Bất khuất</p>
+          <h2 class="section-title section-title--light">06/02/1958 — Khi thời gian dừng ở 15:04</h2>
+          <p class="section-intro">
+            Trước khi có những đêm vinh quang rực rỡ, lịch sử Manchester United được viết bằng tuyết lạnh và nước mắt
+            tại sân bay Munich-Riem. Tám người con trẻ tuổi của thế hệ Busby Babes đã ở lại tuổi đôi mươi mãi mãi.
+          </p>
+        </div>
+
+        <div class="munich-stage">
+          <!-- Bảng đồng hồ & mô phỏng tưởng niệm chuyến bay BEA 609 -->
+          <div class="munich-memorial" id="munichMemorial">
+            <div class="munich-clock-box">
+              <div class="munich-clock-box__meta">
+                <span class="munich-clock-box__flight">Chuyến bay BEA 609 · Munich-Riem</span>
+                <span class="munich-clock-box__date">06 Tháng 02, 1958</span>
+              </div>
+
+              <div class="munich-clock-face" aria-live="polite">
+                <span class="munich-clock-face__time" id="munichTimeDisplay">15:04</span>
+                <span class="munich-clock-face__status" id="munichStatusText">
+                  Chiếc đồng hồ tại góc Đông Nam sân Old Trafford dừng mãi ở phút 15:04 để tưởng nhớ 23 sinh mạng.
+                </span>
+              </div>
+
+              <ol class="munich-log" id="munichLog">
+                <li class="munich-log__step" data-step="1">
+                  <span class="munich-log__time">14:31</span>
+                  <span class="munich-log__desc">Lần cất cánh thứ nhất buộc phải hủy vì trục trặc áp suất động cơ
+                    trái.</span>
+                </li>
+                <li class="munich-log__step" data-step="2">
+                  <span class="munich-log__time">14:35</span>
+                  <span class="munich-log__desc">Lần cất cánh thứ hai tiếp tục dừng khẩn cấp giữa đường băng đầy tuyết
+                    bùn.</span>
+                </li>
+                <li class="munich-log__step" data-step="3">
+                  <span class="munich-log__time">15:04</span>
+                  <span class="munich-log__desc">Lần thứ ba trên đường băng băng giá — mất tín hiệu. Tuyết phủ trắng
+                    Munich, cả Manchester lặng im.</span>
+                </li>
+              </ol>
+
+              <div class="munich-controls">
+                <button type="button" class="btn btn--memorial" id="replayMunichBtn">
+                  Tái hiện khoảnh khắc 15:04
+                </button>
+                <button type="button" class="btn btn--outline-light" id="skipToRebirthBtn">
+                  Bước sang bình minh 1968
+                </button>
+              </div>
+            </div>
+
+            <!-- Bức tường tưởng niệm 8 cầu thủ Busby Babes -->
+            <div class="babes-tribute" id="babesTribute">
+              <h3 class="babes-tribute__title">Hoa Của Manchester — 8 Người Con Busby Babes</h3>
+              <ul class="babes-list">
+                <li class="babes-list__item"><strong>Duncan Edwards</strong><span>21 tuổi</span></li>
+                <li class="babes-list__item"><strong>Roger Byrne</strong><span>28 tuổi · Đội trưởng</span></li>
+                <li class="babes-list__item"><strong>Tommy Taylor</strong><span>26 tuổi</span></li>
+                <li class="babes-list__item"><strong>Eddie Colman</strong><span>21 tuổi</span></li>
+                <li class="babes-list__item"><strong>Mark Jones</strong><span>24 tuổi</span></li>
+                <li class="babes-list__item"><strong>David Pegg</strong><span>22 tuổi</span></li>
+                <li class="babes-list__item"><strong>Liam Whelan</strong><span>22 tuổi</span></li>
+                <li class="babes-list__item"><strong>Geoff Bent</strong><span>25 tuổi</span></li>
+              </ul>
+              <p class="babes-tribute__quote">
+                “Chúng ta sẽ không bao giờ quên những chàng trai áo đỏ đã mang giấc mơ châu Âu đầu tiên về cho nước
+                Anh.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Hai khung ảnh lịch sử đối xứng: 1958 Munich vs 1968 Hồi sinh -->
+          <div class="heritage-pair" id="rebirthBlock">
+            <figure class="vintage-frame vintage-frame--mono">
+              <div class="vintage-frame__media">
+                <img src="assets/images/munich-clock.jpg"
+                  alt="Chiếc đồng hồ Munich Memorial tại sân Old Trafford khắc ngày 6 tháng 2 năm 1958" width="1280"
+                  height="853" loading="lazy">
+                <span class="card-badge card-badge--ash">1958 · Nỗi đau</span>
+              </div>
+              <figcaption class="vintage-frame__caption">
+                <strong>Đồng hồ Munich &amp; Đường hầm tưởng niệm</strong>
+                <span>Mỗi bước chân vào khán đài phía Nam đều đi qua ký ức không bao giờ phai của năm 1958.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="vintage-frame vintage-frame--dawn">
+              <div class="vintage-frame__media">
+                <img src="assets/images/busby-statue.jpg"
+                  alt="Tượng đồng Sir Matt Busby trước mặt tiền sân Old Trafford" width="1280" height="960"
+                  loading="lazy">
+                <span class="card-badge card-badge--gold">1968 · Hồi sinh</span>
+              </div>
+              <figcaption class="vintage-frame__caption">
+                <strong>Đêm Wembley 1968 — Từ tro tàn đứng dậy</strong>
+                <span>Đúng 10 năm sau bi kịch, Sir Matt Busby và người sống sót Bobby Charlton nâng Cúp C1 đầu tiên của
+                  bóng đá Anh.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <!-- Phim tư liệu gốc 1958 (Public Domain Universal Newsreel 10/02/1958) -->
+          <div class="archive-film">
+            <div class="archive-film__player">
+              <video
+                class="archive-film__video"
+                controls
+                preload="none"
+                poster="assets/images/munich-clock.jpg"
+                aria-describedby="munichFilmTranscript"
+              >
+                <source src="assets/media/munich-1958-newsreel.webm" type="video/webm">
+                Trình duyệt của bạn không hỗ trợ phát video WebM.
+              </video>
+            </div>
+
+            <div class="archive-film__info">
+              <p class="chapter-meta">Thước phim tư liệu gốc · 10/02/1958</p>
+              <h3 class="archive-film__title">Bản tin điện ảnh năm 1958 — Nước Anh để tang thế hệ Busby Babes</h3>
+              <p class="archive-film__desc">
+                Đoạn phim thời sự đen trắng nguyên bản phát sóng chỉ 4 ngày sau thảm họa Munich (1 phút 13 giây, kèm giọng đọc tư liệu gốc năm 1958), ghi lại cảnh cả nước Anh bàng hoàng trước sự ra đi của những nhà vô địch trẻ tuổi.
+              </p>
+              <details class="archive-transcript" id="munichFilmTranscript">
+                <summary class="archive-transcript__summary">Xem tóm tắt nội dung thuyết minh tư liệu</summary>
+                <p class="archive-transcript__body">
+                  Bản tin thời sự ngày 10/02/1958 mở đầu bằng hình ảnh sân bay Munich-Riem chìm trong tuyết lạnh sau tai nạn chuyến bay BEA 609 chở đội hình Manchester United trở về từ Belgrade. Phóng sự điểm lại những hình ảnh cuối cùng của dàn cầu thủ trẻ Busby Babes trên sân cỏ nước Anh và bầu không khí tang thương bao trùm thành phố Manchester.
+                </p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 2 — CAROUSEL: 4 ĐÊM THĂNG TRẦM
+         ========================================================= -->
+    <section id="moments" class="chapter chapter--floodlight">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="chapter-meta">Chương II · Vỡ òa · Nghẹt thở · Chia ly</p>
+          <h2 class="section-title section-title--light">Cuộn phim 4 đêm định hình Quỷ Đỏ</h2>
+          <p class="section-intro">
+            Mỗi khung hình là một nhịp tim khác nhau: từ giấc mơ tái sinh, hai phút bù giờ điên rồ tại Barcelona, loạt
+            luân lưu dưới mưa Moscow đến ngày chia tay đẫm nước mắt năm 2013.
+          </p>
+        </div>
+
+        <div class="projector" id="memoryCarousel" aria-roledescription="carousel"
+          aria-label="Bốn đêm thăng trầm lịch sử Manchester United">
+          <div class="projector__topbar">
+            <div class="projector__signal">
+              <span class="projector__dot" aria-hidden="true"></span>
+              <span class="projector__clock" id="carouselClock">WEMBLEY · 1968</span>
+            </div>
+            <div class="projector__status" id="slideInfo" aria-live="polite">Khung 01 / 04</div>
+          </div>
+
+          <div class="projector__viewport">
+            <!-- Slide 0 -->
+            <article class="slide slide--active" data-clock="WEMBLEY · 29/05/1968" data-mood="Hồi sinh">
+              <div class="slide__media">
+                <img src="assets/images/united-trinity.jpg"
+                  alt="Tượng Bộ ba Thần thánh George Best, Denis Law và Sir Bobby Charlton trước sân Old Trafford"
+                  width="1280" height="960" loading="lazy">
+                <span class="slide__tag slide__tag--gold">Bậc cảm xúc: Hồi sinh trong nước mắt</span>
+              </div>
+              <div class="slide__body">
+                <p class="slide__year">1968 · Cúp C1 Châu Âu</p>
+                <h3 class="slide__title">Wembley rực sáng — Lời hứa trọn vẹn cho Munich</h3>
+                <p class="slide__text">
+                  Sau 10 năm dựng lại đội bóng từ đống tro tàn, George Best, Bobby Charlton và tập thể của Sir Matt
+                  Busby đánh bại Benfica 4-1 trong hiệp phụ. Chiếc cúp ấy không chỉ là danh hiệu, mà là nén hương gửi về
+                  quá khứ.
+                </p>
+              </div>
+            </article>
+
+            <!-- Slide 1 -->
+            <article class="slide" data-clock="CAMP NOU · 90+1' & 90+3'" data-mood="Vỡ òa">
+              <div class="slide__media">
+                <img src="assets/images/museum-silverware.jpg"
+                  alt="Phòng truyền thống tràn ngập cúp vô địch tại Bảo tàng Manchester United" width="1280"
+                  height="960" fetchpriority="low" loading="lazy">
+                <span class="slide__tag slide__tag--red">Bậc cảm xúc: Vỡ òa tột đỉnh</span>
+              </div>
+              <div class="slide__body">
+                <p class="slide__year">1999 · Cú Ăn Ba Lịch Sử (The Treble)</p>
+                <h3 class="slide__title">Hai phút bù giờ biến không thể thành bất tử</h3>
+                <p class="slide__text">
+                  Phút 90, Bayern Munich đã chạm một tay vào chiếc cúp tai voi. Phút 90+1 Sheringham gỡ hòa. Phút 90+3
+                  Solskjaer chích bóng tung nóc lưới. “Bóng đá — thật điên rồ!” — Sir Alex thốt lên giữa biển đỏ vỡ òa.
+                </p>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="slide" data-clock="MOSCOW · ĐÊM MƯA 2008" data-mood="Nghẹt thở">
+              <div class="slide__media">
+                <img src="assets/images/night-floodlights.jpg"
+                  alt="Đêm Champions League rực ánh đèn pha tại sân vận động Old Trafford" width="1280" height="960"
+                  fetchpriority="low" loading="lazy">
+                <span class="slide__tag slide__tag--gold">Bậc cảm xúc: Nghẹt thở trong mưa</span>
+              </div>
+              <div class="slide__body">
+                <p class="slide__year">2008 · Chung kết Champions League</p>
+                <h3 class="slide__title">Mưa Luzhniki &amp; cú cản phá định mệnh của Van der Sar</h3>
+                <p class="slide__text">
+                  Cơn mưa rào Moscow, cú trượt chân nghiệt ngã, trái tim hàng triệu CĐV như ngừng đập trước khi Edwin
+                  van der Sar bay người cản phá quả luân lưu cuối cùng. Quỷ Đỏ trở lại đỉnh cao châu Âu đúng 50 năm sau
+                  Munich.
+                </p>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="slide" data-clock="OLD TRAFFORD · 12/05/2013" data-mood="Chia ly & Tiếc nuối">
+              <div class="slide__media">
+                <img src="assets/images/ferguson-stand.jpg"
+                  alt="Khán đài Sir Alex Ferguson Stand rực đỏ tại Old Trafford" width="1280" height="720"
+                  fetchpriority="low" loading="lazy">
+                <span class="slide__tag slide__tag--ash">Bậc cảm xúc: Chia ly &amp; Gập ghềnh</span>
+              </div>
+              <div class="slide__body">
+                <p class="slide__year">2013 – Nay · Lời tạm biệt &amp; Thử thách</p>
+                <h3 class="slide__title">Ngày Sir Alex rời ghế chỉ đạo và những năm tháng nhiều nước mắt</h3>
+                <p class="slide__text">
+                  26 năm, 38 danh hiệu khép lại bằng lời dặn “Hãy luôn đứng sau HLV mới của chúng ta”. Một thập kỷ sau
+                  đó đầy thăng trầm, có những đêm thua đau lặng người — nhưng Stretford End chưa bao giờ ngừng hát.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="projector__controls">
+            <div class="projector__nav">
+              <button type="button" class="btn btn--outline-light" id="prevBtn">← Khung trước</button>
+              <button type="button" class="btn btn--outline-light" id="nextBtn">Khung tiếp →</button>
+              <button type="button" class="btn btn--gold-outline" id="toggleAutoBtn">Tạm dừng cuộn phim</button>
+            </div>
+
+            <div class="projector__dots" id="carouselDots" role="group" aria-label="Chọn nhanh từng đêm ký ức">
+              <button type="button" class="dot dot--active" data-index="0"
+                aria-label="Khung 1: Wembley 1968">1968</button>
+              <button type="button" class="dot" data-index="1" aria-label="Khung 2: Camp Nou 1999">1999</button>
+              <button type="button" class="dot" data-index="2" aria-label="Khung 3: Moscow 2008">2008</button>
+              <button type="button" class="dot" data-index="3" aria-label="Khung 4: Chia ly 2013">2013</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 3 — HỘP KÝ ỨC THĂNG TRẦM (GRID + FILTER + 3D FLIP CARD)
+         Buổi 7 Grid & Responsive, Buổi 8 3D transform, Buổi 11-12 Filter/Search
+         ========================================================= -->
+    <section id="memory-box" class="chapter chapter--paper">
+      <div class="container">
+        <div class="section-head">
+          <p class="chapter-meta">Chương III · Hộp Ảnh Kỷ Vật Cổ Điển</p>
+          <h2 class="section-title">Chạm vào từng mảnh ký ức vui – buồn</h2>
+          <p class="section-intro">
+            Lọc theo bậc cảm xúc hoặc gõ từ khóa (ví dụ: <em>Munich, Giggs, 1999, Sir Alex, Stretford</em>). Bấm
+            <strong>“Lật mặt sau”</strong> trên từng tấm ảnh để đọc dòng nhật ký ẩn phía sau.
+          </p>
+        </div>
+
+        <!-- Thanh lọc & tìm kiếm ngữ nghĩa <search> (Modern Web Guidance + Buổi 12) -->
+        <search class="archive-toolbar" aria-label="Lọc và tìm kiếm kỷ vật ký ức">
+          <div class="filter-group" id="emotionFilters" role="group" aria-label="Lọc theo bậc cảm xúc">
+            <button type="button" class="filter-btn filter-btn--active" data-emotion="all">Tất cả thăng trầm</button>
+            <button type="button" class="filter-btn" data-emotion="joy">Vỡ òa (Vui)</button>
+            <button type="button" class="filter-btn" data-emotion="sorrow">Lặng người (Buồn)</button>
+            <button type="button" class="filter-btn" data-emotion="pride">Kiêu hãnh (Hào khí)</button>
+          </div>
+
+          <div class="search-box">
+            <label for="memorySearch" class="visually-hidden">Tìm kiếm kỷ vật ký ức</label>
+            <input type="search" id="memorySearch" class="search-box__input"
+              placeholder="Tìm theo tên kỷ vật, năm hoặc cầu thủ..." autocorrect="off" autocapitalize="none"
+              spellcheck="false">
+          </div>
+        </search>
+
+        <p class="archive-count" id="archiveCount" role="status" aria-live="polite">
+          Đang mở 6 / 6 mảnh ký ức trong hộp lưu trữ
+        </p>
+
+        <!-- Lưới 6 thẻ Polaroid 3D lật mặt (Mobile 1 cột -> Tablet 2 cột -> Desktop 3 cột) -->
+        <div class="memory-grid" id="memoryGrid">
+          <!-- Card 1 -->
+          <article class="memory-card" data-emotion="sorrow"
+            data-keywords="munich 1958 dong ho duong ham busby babes buon lang nguoi">
+            <div class="memory-card__inner">
+              <div class="memory-card__face memory-card__face--front">
+                <div class="memory-card__media">
+                  <img src="assets/images/munich-tunnel.jpg"
+                    alt="Đường hầm tưởng niệm Munich tại khán đài phía Nam sân Old Trafford" width="1280" height="960"
+                    loading="lazy">
+                  <span class="card-badge card-badge--ash">1958 · Lặng người</span>
+                </div>
+                <div class="memory-card__body">
+                  <h3 class="memory-card__title">Đường Hầm Munich</h3>
+                  <p class="memory-card__excerpt">Nơi tiếng bước chân CĐV tự khắc chùng xuống trước bảng tên 23 người ra
+                    đi.</p>
+                  <button type="button" class="memory-card__flip-btn">Lật mặt sau →</button>
+                </div>
+              </div>
+              <div class="memory-card__face memory-card__face--back">
+                <p class="memory-card__back-meta">Nhật ký · 06/02/1958</p>
+                <h3 class="memory-card__back-title">Nỗi đau hóa thành bản sắc</h3>
+                <p class="memory-card__story">
+                  Từ năm 1958, chiếc áo đỏ của Manchester United mang thêm sức nặng của sự tri ân. Không một thế hệ nào
+                  bước ra mặt cỏ Old Trafford mà quên nhìn qua chiếc đồng hồ dừng lại ở 15:04.
+                </p>
+                <button type="button" class="memory-card__flip-btn">← Quay lại ảnh</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="memory-card" data-emotion="joy"
+            data-keywords="1999 cu an ba champions league huy chuong camp nou vui vo oa">
+            <div class="memory-card__inner">
+              <div class="memory-card__face memory-card__face--front">
+                <div class="memory-card__media">
+                  <img src="assets/images/cl-medal.jpg"
+                    alt="Huy chương vô địch UEFA Champions League trưng bày tại Bảo tàng Manchester United" width="1280"
+                    height="960" loading="lazy">
+                  <span class="card-badge card-badge--red badge--pulse">1999 · Vỡ òa</span>
+                </div>
+                <div class="memory-card__body">
+                  <h3 class="memory-card__title">Huy Chương Đêm Camp Nou</h3>
+                  <p class="memory-card__excerpt">Bằng chứng bằng vàng của 102 giây điên rồ nhất lịch sử bóng đá châu
+                    Âu.</p>
+                  <button type="button" class="memory-card__flip-btn">Lật mặt sau →</button>
+                </div>
+              </div>
+              <div class="memory-card__face memory-card__face--back">
+                <p class="memory-card__back-meta">Nhật ký · 26/05/1999</p>
+                <h3 class="memory-card__back-title">Fergie Time bất tử</h3>
+                <p class="memory-card__story">
+                  Khi tiếng còi mãn cuộc vang lên ở Barcelona, cả thế giới hiểu ra một chân lý về Quỷ Đỏ: trận đấu không
+                  bao giờ kết thúc khi đồng hồ vẫn còn chạy.
+                </p>
+                <button type="button" class="memory-card__flip-btn">← Quay lại ảnh</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="memory-card" data-emotion="pride"
+            data-keywords="ryan giggs ao dau class of 92 bao tang so 11 kieu hanh">
+            <div class="memory-card__inner">
+              <div class="memory-card__face memory-card__face--front">
+                <div class="memory-card__media">
+                  <img src="assets/images/giggs-shirt.jpg"
+                    alt="Chiếc áo thi đấu lịch sử của Ryan Giggs trưng bày tại Bảo tàng Manchester United" width="1280"
+                    height="960" loading="lazy">
+                  <span class="card-badge card-badge--gold">Class of '92 · Kiêu hãnh</span>
+                </div>
+                <div class="memory-card__body">
+                  <h3 class="memory-card__title">Chiếc Áo Đỏ Của Ryan Giggs</h3>
+                  <p class="memory-card__excerpt">Biểu tượng của thế hệ cây nhà lá vườn lớn lên từ học viện Carrington.
+                  </p>
+                  <button type="button" class="memory-card__flip-btn">Lật mặt sau →</button>
+                </div>
+              </div>
+              <div class="memory-card__face memory-card__face--back">
+                <p class="memory-card__back-meta">Nhật ký · 963 lần ra sân</p>
+                <h3 class="memory-card__back-title">“Không thể vô địch bằng lũ trẻ”</h3>
+                <p class="memory-card__story">
+                  Bình luận viên Alan Hansen từng nói câu đó năm 1995. Đáp lại, Giggs, Beckham, Scholes, anh em nhà
+                  Neville và Butt đã tạo nên triều đại huy hoàng nhất xứ sương mù.
+                </p>
+                <button type="button" class="memory-card__flip-btn">← Quay lại ảnh</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="memory-card" data-emotion="joy"
+            data-keywords="stretford end khan dai co dong vien old trafford vui vo oa">
+            <div class="memory-card__inner">
+              <div class="memory-card__face memory-card__face--front">
+                <div class="memory-card__media">
+                  <img src="assets/images/stretford-end.jpg" alt="Khán đài Stretford End tại sân vận động Old Trafford"
+                    width="1280" height="720" loading="lazy">
+                  <span class="card-badge card-badge--red">Khán đài Tây · Vỡ òa</span>
+                </div>
+                <div class="memory-card__body">
+                  <h3 class="memory-card__title">Khán Đài Stretford End</h3>
+                  <p class="memory-card__excerpt">Nơi mọi bàn thắng phút cuối như được hút thẳng vào khung thành bằng
+                    tiếng hò reo.</p>
+                  <button type="button" class="memory-card__flip-btn">Lật mặt sau →</button>
+                </div>
+              </div>
+              <div class="memory-card__face memory-card__face--back">
+                <p class="memory-card__back-meta">Nhật ký · Trái tim Old Trafford</p>
+                <h3 class="memory-card__back-title">20.000 giọng hát không nghỉ</h3>
+                <p class="memory-card__story">
+                  Dù thắng 4-0 hay đang bị dẫn trước trong cơn mưa lạnh Manchester, tiếng hát “Glory Glory Man United”
+                  từ Stretford End luôn là ngọn lửa giữ tinh thần cho 11 cầu thủ dưới sân.
+                </p>
+                <button type="button" class="memory-card__flip-btn">← Quay lại ảnh</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="memory-card" data-emotion="sorrow"
+            data-keywords="sir alex ferguson tuong 2013 chia ly buon nuoc mat">
+            <div class="memory-card__inner">
+              <div class="memory-card__face memory-card__face--front">
+                <div class="memory-card__media">
+                  <img src="assets/images/ferguson-statue.jpg"
+                    alt="Tượng đồng Sir Alex Ferguson đặt trước khán đài phía Bắc sân Old Trafford" width="1280"
+                    height="852" loading="lazy">
+                  <span class="card-badge card-badge--ash">2013 · Lặng người</span>
+                </div>
+                <div class="memory-card__body">
+                  <h3 class="memory-card__title">Lời Chia Tay Của Ông Già Gân</h3>
+                  <p class="memory-card__excerpt">Khoảnh khắc cả sân vận động đứng lặng vỗ tay khi một kỷ nguyên khép
+                    lại.</p>
+                  <button type="button" class="memory-card__flip-btn">Lật mặt sau →</button>
+                </div>
+              </div>
+              <div class="memory-card__face memory-card__face--back">
+                <p class="memory-card__back-meta">Nhật ký · Tháng 5/2013</p>
+                <h3 class="memory-card__back-title">Nỗi nhớ kéo dài hơn một thập kỷ</h3>
+                <p class="memory-card__story">
+                  Từ ngày chiếc ghế chỉ đạo thiếu dáng hình quen thuộc của Sir Alex, người hâm mộ đã đi qua đủ cay đắng
+                  và thất vọng — để nhận ra mình yêu CLB này không chỉ vì những chiếc cúp.
+                </p>
+                <button type="button" class="memory-card__flip-btn">← Quay lại ảnh</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="memory-card" data-emotion="pride"
+            data-keywords="east stand old trafford champions league dem den pha kieu hanh">
+            <div class="memory-card__inner">
+              <div class="memory-card__face memory-card__face--front">
+                <div class="memory-card__media">
+                  <img src="assets/images/cl-night-lyon.jpg"
+                    alt="Trận đấu UEFA Champions League buổi tối tại sân Old Trafford" width="1280" height="959"
+                    loading="lazy">
+                  <span class="card-badge card-badge--gold">Châu Âu · Kiêu hãnh</span>
+                </div>
+                <div class="memory-card__body">
+                  <h3 class="memory-card__title">Những Đêm Châu Âu Rực Lửa</h3>
+                  <p class="memory-card__excerpt">Ánh đèn pha Old Trafford bừng sáng mỗi khi bản nhạc Champions League
+                    vang lên.</p>
+                  <button type="button" class="memory-card__flip-btn">Lật mặt sau →</button>
+                </div>
+              </div>
+              <div class="memory-card__face memory-card__face--back">
+                <p class="memory-card__back-meta">Nhật ký · Đêm đèn pha</p>
+                <h3 class="memory-card__back-title">Bản lĩnh của gã khổng lồ nước Anh</h3>
+                <p class="memory-card__story">
+                  Từ những cú sút xa của Rooney, Ronaldo đến pha tắc bóng của Vidic và Ferdinand — không khí đêm châu Âu
+                  tại Nhà Hát luôn khiến mọi đối thủ phải dè chừng.
+                </p>
+                <button type="button" class="memory-card__flip-btn">← Quay lại ảnh</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="archive-empty is-hidden" id="archiveEmpty">
+          Không tìm thấy mảnh ký ức nào khớp từ khóa. Hãy thử xóa bộ lọc hoặc tìm “Munich”, “1999”, “Giggs”...
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 3.5 — KHO TỦ ĐỒ CÁC BỘ ÁO ĐẤU MU QUA TỪNG THỜI KỲ (1878–2008)
+         Lịch sử màu áo & Cách chế tác từng thời đại (Array/Object Buổi 11 + DOM Buổi 12)
+         ========================================================= -->
+    <section id="kit-locker" class="chapter chapter--ash">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="chapter-meta">Phòng Thay Đồ Lịch Sử · 1878 – 2008</p>
+          <h2 class="section-title section-title--light">Kho tủ đồ các bộ áo đấu qua từng thời kỳ</h2>
+          <p class="section-intro">
+            Mỗi chiếc áo đấu là một lát cắt của lịch sử nước Anh — từ áo vải cotton dày chia nửa xanh–vàng của công nhân
+            đường sắt Newton Heath năm 1878 đến công nghệ vải thoáng khí của kỷ nguyên hiện đại. Chọn từng ngăn tủ để
+            xem <strong>lịch sử ra đời &amp; cách tạo ra bộ áo</strong>.
+          </p>
+        </div>
+
+        <!-- Thanh chọn 6 ngăn tủ đồ -->
+        <div class="locker-rack" id="lockerRack" role="tablist"
+          aria-label="Chọn bộ áo đấu Manchester United theo thời kỳ">
+          <button type="button" class="locker-slot locker-slot--active" role="tab" aria-selected="true" data-kit="1878">
+            <span class="locker-slot__swatch locker-slot__swatch--1878" aria-hidden="true"></span>
+            <span class="locker-slot__year">1878</span>
+            <span class="locker-slot__name">Newton Heath</span>
+          </button>
+          <button type="button" class="locker-slot" role="tab" aria-selected="false" data-kit="1902">
+            <span class="locker-slot__swatch locker-slot__swatch--1902" aria-hidden="true"></span>
+            <span class="locker-slot__year">1902</span>
+            <span class="locker-slot__name">Áo Đỏ Đầu Tiên</span>
+          </button>
+          <button type="button" class="locker-slot" role="tab" aria-selected="false" data-kit="1968">
+            <span class="locker-slot__swatch locker-slot__swatch--1968" aria-hidden="true"></span>
+            <span class="locker-slot__year">1968</span>
+            <span class="locker-slot__name">Xanh Wembley</span>
+          </button>
+          <button type="button" class="locker-slot" role="tab" aria-selected="false" data-kit="1992">
+            <span class="locker-slot__swatch locker-slot__swatch--1992" aria-hidden="true"></span>
+            <span class="locker-slot__year">1992</span>
+            <span class="locker-slot__name">Cổ Dựng Cantona</span>
+          </button>
+          <button type="button" class="locker-slot" role="tab" aria-selected="false" data-kit="1999">
+            <span class="locker-slot__swatch locker-slot__swatch--1999" aria-hidden="true"></span>
+            <span class="locker-slot__year">1999</span>
+            <span class="locker-slot__name">Cú Ăn Ba (Zip)</span>
+          </button>
+          <button type="button" class="locker-slot" role="tab" aria-selected="false" data-kit="2008">
+            <span class="locker-slot__swatch locker-slot__swatch--2008" aria-hidden="true"></span>
+            <span class="locker-slot__year">2008</span>
+            <span class="locker-slot__name">Đêm Moscow</span>
+          </button>
+        </div>
+
+        <!-- Khung trưng bày chiếc áo đang mở + Hồ sơ lịch sử & cách tạo ra -->
+        <div class="locker-showcase">
+          <div class="locker-cabinet">
+            <span class="locker-cabinet__hanger" aria-hidden="true"></span>
+
+            <div class="kit-full kit-model--1878" id="kitModel" aria-hidden="true">
+              <!-- Phần áo đấu -->
+              <div class="kit-model">
+                <div class="kit-model__collar"></div>
+                <div class="kit-model__sleeve kit-model__sleeve--left"></div>
+                <div class="kit-model__sleeve kit-model__sleeve--right"></div>
+                <div class="kit-model__torso">
+                  <span class="kit-model__pattern"></span>
+                  <span class="kit-model__zip"></span>
+                  <img src="assets/images/newton-heath-1878.png" alt="" class="kit-model__badge" id="kitBadgeImg"
+                    width="42" height="56" loading="lazy">
+                  <span class="kit-model__maker" id="kitMakerMark">L&amp;YR</span>
+                  <span class="kit-model__number" id="kitDisplayNumber">1878</span>
+                </div>
+              </div>
+
+              <!-- Quần & Tất kiểu Full Kit Wikipedia -->
+              <div class="kit-shorts">
+                <span class="kit-shorts__leg kit-shorts__leg--left"></span>
+                <span class="kit-shorts__leg kit-shorts__leg--right"></span>
+              </div>
+              <div class="kit-socks">
+                <span class="kit-socks__item"></span>
+                <span class="kit-socks__item"></span>
+              </div>
+            </div>
+
+            <div class="kit-palette" id="kitPalette" aria-label="Bảng màu đặc trưng của bộ áo"></div>
+          </div>
+
+          <article class="kit-dossier" aria-live="polite">
+            <div class="kit-dossier__head">
+              <span class="kit-dossier__era" id="kitEra">1878 – 1902 · Khởi Nguyên</span>
+              <span class="kit-dossier__maker" id="kitMaker">Tự may · Công nhân đường sắt L&amp;YR</span>
+            </div>
+
+            <h3 class="kit-dossier__title" id="kitTitle">Newton Heath L&amp;YR — Sắc Xanh Vàng Đường Sắt</h3>
+
+            <div class="kit-dossier__block">
+              <h4 class="kit-dossier__subtitle">Lịch sử ra đời</h4>
+              <p class="kit-dossier__text" id="kitHistory">
+                Tiền thân của Manchester United được thành lập năm 1878 bởi những công nhân xưởng toa xe thuộc tuyến
+                đường sắt Lancashire &amp; Yorkshire (Newton Heath). Màu xanh lá và vàng đồng chia đôi thân áo chính là
+                màu biểu trưng của ngành đường sắt, mang theo tinh thần lao động bền bỉ của giai cấp công nhân
+                Manchester.
+              </p>
+            </div>
+
+            <div class="kit-dossier__block">
+              <h4 class="kit-dossier__subtitle">Cách tạo ra &amp; Chất liệu</h4>
+              <p class="kit-dossier__text" id="kitCraft">
+                Hai mảnh vải cotton dệt dày nhuộm xanh lá đậm và vàng rơm được cắt riêng rồi khâu nối dọc chính giữa
+                ngực. Áo dùng cổ bẻ buộc dây vải thay vì cổ thun, tay dài giữ ấm giữa thời tiết mưa lạnh vùng Bắc nước
+                Anh — khi ướt nước, chiếc áo nặng gần gấp đôi.
+              </p>
+            </div>
+
+            <dl class="kit-specs">
+              <div class="kit-specs__item">
+                <dt>Chất liệu chính</dt>
+                <dd id="kitFabric">Cotton dệt nặng tay (Heavyweight Cotton)</dd>
+              </div>
+              <div class="kit-specs__item">
+                <dt>Kiểu cổ áo</dt>
+                <dd id="kitCollarType">Cổ bẻ buộc dây cổ điển (Lace-up)</dd>
+              </div>
+              <div class="kit-specs__item">
+                <dt>Dấu ấn cảm xúc</dt>
+                <dd id="kitEmotion">Khởi nguồn mộc mạc &amp; Khát vọng sống còn</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 4 — PHÒNG 3D NHÀ HÁT & CÚP TRUYỀN THỐNG
+         Mặc định mở mô hình 3D thật Old Trafford (Sketchfab) kèm câu chuyện 4 khán đài,
+         chuyển tab sang Cúp Premier League 3D, Cúp C1 3D, hoặc Sơ đồ CSS 3D chạy offline.
+         ========================================================= -->
+    <section id="showcase-3d" class="chapter chapter--floodlight">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="chapter-meta">Chương IV · Không Gian Trưng Bày 3D</p>
+          <h2 class="section-title section-title--light">Xoay nhìn 4 Khán Đài Old Trafford &amp; Phòng Cúp 3D</h2>
+          <p class="section-intro">
+            Kéo chuột xoay 360° hoặc cuộn để phóng to thẳng vào từng khán đài của mô hình <strong>Old Trafford
+              3D</strong>, chiêm ngưỡng trọn bộ <strong>3 chiếc cúp Cú Ăn Ba 1999</strong>, hoặc <strong>đứng trực
+              tiếp giữa mặt cỏ Old Trafford 360° VR</strong> nhìn quanh bốn phía khán đài.
+          </p>
+        </div>
+
+        <div class="showcase-tabs" role="tablist" aria-label="Chọn mô hình 3D trưng bày">
+          <button type="button" class="showcase-tab showcase-tab--active" role="tab" aria-selected="true"
+            data-mode="ot-real"
+            data-embed="https://sketchfab.com/models/3d7a4e909f464884a903b6834900c66d/embed?autospin=0.15&amp;ui_theme=dark">
+            Old Trafford &amp; 4 Khán Đài 3D
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-mode="vr-pitch"
+            data-embed="https://www.google.com/maps/embed?pb=!4v1797833949038!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRDRxX2ZGRXc.!2m2!1d53.46296902908993!2d-2.291585002580376!3f168.51559732270488!4f0!5f0.7820865974627469">
+            Toàn cảnh mặt sân 360°
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-mode="cl-trophy"
+            data-embed="https://sketchfab.com/models/1c9352aa4cd748778314f749fe8da82e/embed?autospin=0.25&amp;ui_theme=dark">
+            Cúp C1 Champions League 3D
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-mode="pl-trophy"
+            data-embed="https://sketchfab.com/models/0daab505d5e743a29b50b8688aa2f4db/embed?autospin=0.25&amp;ui_theme=dark">
+            Cúp Ngoại Hạng Anh 3D
+          </button>
+          <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-mode="fa-trophy"
+            data-embed="https://sketchfab.com/models/f8b1d32b66d44568bf7fd0a00bf9a87b/embed?autospin=0.25&amp;ui_theme=dark">
+            Cúp FA Cup 3D
+          </button>
+        </div>
+
+        <div class="stadium-layout">
+          <!-- CỘT TRÁI: TRÌNH XEM 3D & TOÀN CẢNH 360° MẶT SÂN (GOOGLE STREET VIEW) -->
+          <div class="showcase-stage">
+            <div class="showcase-panel" id="sketchfabPanel">
+              <div class="sketchfab-frame">
+                <iframe id="sketchfabIframe" title="Mô hình 3D sân vận động Old Trafford và 4 khán đài"
+                  src="https://sketchfab.com/models/3d7a4e909f464884a903b6834900c66d/embed?autospin=0.15&amp;ui_theme=dark"
+                  loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                  allow="autoplay; fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>
+              </div>
+              <div class="sketchfab-footer">
+                <p class="sketchfab-caption" id="sketchfabCaption">
+                  Đang xem: Old Trafford &amp; 4 Khán Đài 3D (75.000 chỗ) — Kéo chuột xoay 360° hoặc cuộn để phóng to từng khán đài.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI: THUYẾT MINH 4 KHÁN ĐÀI & DANH HIỆU -->
+          <aside class="stand-story" aria-live="polite">
+            <p class="stand-story__tag" id="standTag">Khán đài phía Bắc · 26.000 chỗ</p>
+            <h3 class="stand-story__title" id="standTitle">Sir Alex Ferguson Stand</h3>
+            <p class="stand-story__text" id="standDesc">
+              Khán đài ba tầng đồ sộ nhất tại Old Trafford, chính thức đổi tên năm 2011 để tôn vinh 25 năm dẫn dắt của
+              Sir Alex Ferguson. Nơi đây lưu giữ Bảo tàng Manchester United và phòng truyền thống lấp lánh 20 danh hiệu
+              vô địch nước Anh.
+            </p>
+            <p class="stand-story__mood" id="standMood">
+              Bậc cảm xúc: Kiêu hãnh &amp; Hoài niệm
+            </p>
+            <p class="trophy-honors is-hidden" id="trophyHonors" hidden></p>
+            <div class="stand-quick-nav" id="standQuickNav">
+              <button type="button" class="stand-chip stand-chip--active" data-stand="north">Sir Alex Stand</button>
+              <button type="button" class="stand-chip" data-stand="west">Stretford End</button>
+              <button type="button" class="stand-chip" data-stand="south">Bobby Charlton</button>
+              <button type="button" class="stand-chip" data-stand="east">East Stand</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 5 — TIẾNG VỌNG TỪ KHÁN ĐÀI (BUỔI 8: :nth-child, ::before, ::after)
+         ========================================================= -->
+    <section id="echoes" class="chapter chapter--crimson">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <p class="chapter-meta">Chương V · Tiếng Vọng Từ Khán Đài</p>
+          <h2 class="section-title section-title--light">Âm thanh, thước phim &amp; những câu nói bất hủ</h2>
+        </div>
+
+        <!-- Băng ghi âm không khí khán đài & Thước phim sân cỏ Quỷ Đỏ -->
+        <div class="media-gallery">
+          <article class="audio-deck">
+            <div class="audio-deck__head">
+              <span class="audio-deck__reel" aria-hidden="true"></span>
+              <div>
+                <p class="audio-deck__tag">Băng âm thanh khán đài · 03:47</p>
+                <h3 class="audio-deck__title">Tiếng Hò Reo Đêm Thi Đấu Châu Âu</h3>
+              </div>
+            </div>
+            <p class="audio-deck__desc">
+              Bật âm thanh khán đài sân cỏ làm nhạc nền để cảm nhận trọn vẹn không khí sôi động khi bạn xoay mô hình Old Trafford 3D và đọc lại từng dòng ký ức.
+            </p>
+            <audio
+              id="stadiumAudio"
+              class="audio-deck__player"
+              controls
+              loop
+              preload="none"
+            >
+              <source src="assets/media/stadium-atmosphere.ogg" type="audio/ogg">
+              Trình duyệt của bạn không hỗ trợ phát âm thanh OGG.
+            </audio>
+            <button type="button" class="btn btn--gold-outline btn--sm" id="ambientAudioBtn">
+              Bật âm thanh nền khán đài
+            </button>
+          </article>
+
+          <article class="video-reel">
+            <div class="video-reel__embed video-reel__embed--cinema">
+              <iframe
+                class="video-reel__iframe video-reel__iframe--cinema"
+                src="https://www.youtube-nocookie.com/embed/PmoUCQ6P41k?rel=0"
+                title="Toàn bộ các danh hiệu Manchester United từng giành được (3D Showdown)"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-reel__caption">
+              <p class="audio-deck__tag">Thước phim Phòng Cúp 3D · 3D Showdown</p>
+              <h3 class="video-reel__title">Mọi Chiếc Cúp Manchester United Từng Chinh Phục</h3>
+              <p class="video-reel__desc">
+                Hành trình trực quan bằng đồ họa 3D qua từng chiếc cúp trong phòng truyền thống Quỷ Đỏ — từ danh hiệu đầu tiên đầu thế kỷ 20 đến kỷ nguyên Premier League và Champions League.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <ol class="echo-list">
+          <li class="echo-item">
+            <span class="echo-item__year">1958</span>
+            <blockquote class="echo-item__quote">
+              “Nếu bạn phải bước đi trong bóng tối của nỗi đau, hãy giữ ngọn lửa bóng đá tấn công rực cháy để những
+              người đã khuất mỉm cười.”
+            </blockquote>
+            <cite class="echo-item__author">Tinh thần Sir Matt Busby sau Munich</cite>
+          </li>
+          <li class="echo-item">
+            <span class="echo-item__year">1999</span>
+            <blockquote class="echo-item__quote">
+              “Tôi không thể tin được. Bóng đá — thật điên rồ!”
+            </blockquote>
+            <cite class="echo-item__author">Sir Alex Ferguson · Đêm Camp Nou 26/05/1999</cite>
+          </li>
+          <li class="echo-item">
+            <span class="echo-item__year">2013</span>
+            <blockquote class="echo-item__quote">
+              “Nhiệm vụ của các bạn bây giờ là đứng phía sau người kế nhiệm tôi. Điều đó quan trọng hơn tất cả.”
+            </blockquote>
+            <cite class="echo-item__author">Lời chia tay tại Old Trafford · 12/05/2013</cite>
+          </li>
+          <li class="echo-item">
+            <span class="echo-item__year">Hôm nay</span>
+            <blockquote class="echo-item__quote">
+              “Có những mùa giải khiến chúng ta thức trắng trong tiếc nuối, nhưng chỉ cần thấy màu áo đỏ bước ra đường
+              hầm, niềm tin lại vẹn nguyên.”
+            </blockquote>
+            <cite class="echo-item__author">Khán đài Stretford End</cite>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         KHUNG 6 — CHIẾC ÁO ĐỎ BAY PHẬP PHỒNG (SCROLL-REVEAL FORM + LOCALSTORAGE)
+         Buổi 8 @keyframes, Buổi 12 scroll/DOM, Buổi 13 Form Validation, Buổi 14 LocalStorage
+         ========================================================= -->
+    <section id="jersey-register" class="chapter chapter--paper">
+      <div class="container">
+        <div class="section-head">
+          <p class="chapter-meta">Chương Cuối · Khắc Tên Lên Màu Áo Đỏ</p>
+          <h2 class="section-title">Chiếc áo ký ức &amp; Cuống vé trở về Old Trafford</h2>
+          <p class="section-intro">
+            Khi bạn cuộn đến đây, chiếc áo đấu đỏ retro của Quỷ Đỏ sẽ bay phập phồng trong gió Manchester và mở ra trang
+            ghi danh ký ức. Điền thông tin để nhận <strong>Cuống Vé Ký Ức Old Trafford</strong> mang tên riêng của bạn
+            và tải về làm kỷ niệm.
+          </p>
+        </div>
+
+        <div class="jersey-layout">
+          <!-- CHIẾC ÁO ĐỎ RETRO CÓ LOGO MU Ở ĐỈNH GIỮA & HIỆU ỨNG BAY PHẬP PHỒNG -->
+          <div class="jersey-stage" id="jerseyStage">
+            <div class="jersey-wrapper" id="jerseyWrapper">
+              <!-- Cổ áo dựng retro trắng-đen kiểu 1999 -->
+              <div class="jersey__collar" aria-hidden="true">
+                <span class="jersey__collar-flap jersey__collar-flap--left"></span>
+                <span class="jersey__collar-flap jersey__collar-flap--right"></span>
+                <span class="jersey__neck-v"></span>
+              </div>
+
+              <!-- Hai tay áo viền trắng-đen -->
+              <div class="jersey__sleeve jersey__sleeve--left" aria-hidden="true"></div>
+              <div class="jersey__sleeve jersey__sleeve--right" aria-hidden="true"></div>
+
+              <!-- Thân áo vải đỏ kẻ sọc dọc retro + hiệu ứng sóng gió -->
+              <div class="jersey__body">
+                <!-- Logo Newton Heath L&YR F.C. (MU thời kỳ đầu 1878) đặt chính giữa đỉnh áo -->
+                <div class="jersey__crest-header">
+                  <img src="assets/images/newton-heath-1878.png"
+                    alt="Huy hiệu cổ điển Newton Heath L&amp;YR F.C. 1878 — tiền thân Manchester United"
+                    class="mu-crest" width="96" height="128" loading="lazy">
+
+                  <p class="jersey__tagline">Newton Heath L&amp;YR · Est. 1878</p>
+                  <button type="button" class="jersey__toggle-btn" id="toggleJerseyFormBtn" aria-expanded="false"
+                    aria-controls="memoryFormWrap">
+                    Mở thân áo để ghi danh ký ức ↓
+                  </button>
+                </div>
+
+                <!-- Phần Form mở ra khi cuộn xuống (hoặc khi bấm nút) -->
+                <div class="jersey__form-wrap" id="memoryFormWrap">
+                  <form id="memoryForm" class="jersey-form" novalidate aria-labelledby="formHeading">
+                    <h3 id="formHeading" class="jersey-form__heading">Ghi tên bạn lên màu áo đỏ</h3>
+
+                    <div class="form-field">
+                      <label for="fullName" class="form-field__label">Họ và tên <span
+                          aria-hidden="true">*</span></label>
+                      <input type="text" id="fullName" name="fullName" class="form-field__input" autocomplete="name"
+                        placeholder="Ví dụ: Nguyễn Minh Quân" aria-describedby="fullNameError" required>
+                      <span class="form-field__error" id="fullNameError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form-field">
+                        <label for="email" class="form-field__label">Email <span aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" class="form-field__input" autocomplete="email"
+                          autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="fanmu@example.com"
+                          aria-describedby="emailError" required>
+                        <span class="form-field__error" id="emailError" aria-live="polite"></span>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="phone" class="form-field__label">Số điện thoại VN <span
+                            aria-hidden="true">*</span></label>
+                        <input type="tel" id="phone" name="phone" class="form-field__input" autocomplete="tel"
+                          inputmode="numeric" placeholder="0901234567" aria-describedby="phoneError" required>
+                        <span class="form-field__error" id="phoneError" aria-live="polite"></span>
+                      </div>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="standSelect" class="form-field__label">Khán đài ký ức <span
+                          aria-hidden="true">*</span></label>
+                      <select id="standSelect" name="stand" class="form-field__input" aria-describedby="standError"
+                        required>
+                        <option value="">-- Chọn khán đài --</option>
+                        <option value="Stretford End">Stretford End (Khán đài Tây)</option>
+                        <option value="Sir Alex Ferguson Stand">Sir Alex Ferguson Stand (Khán đài Bắc)</option>
+                        <option value="Sir Bobby Charlton Stand">Sir Bobby Charlton Stand (Khán đài Nam)</option>
+                        <option value="East Stand">East Stand · Đồng hồ Munich (Khán đài Đông)</option>
+                      </select>
+                      <span class="form-field__error" id="standError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="moodSelect" class="form-field__label">Bậc cảm xúc của bạn <span
+                          aria-hidden="true">*</span></label>
+                      <select id="moodSelect" name="mood" class="form-field__input" aria-describedby="moodError"
+                        required>
+                        <option value="">-- Chọn cảm xúc --</option>
+                        <option value="Vỡ òa hạnh phúc">Vỡ òa hạnh phúc</option>
+                        <option value="Lặng người tiếc nuối">Lặng người tiếc nuối</option>
+                        <option value="Kiêu hãnh bất khuất">Kiêu hãnh bất khuất</option>
+                        <option value="Tin vào ngày trở lại">Tin vào ngày trở lại</option>
+                      </select>
+                      <span class="form-field__error" id="moodError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-field">
+                      <label for="memoryNote" class="form-field__label">Mảnh ký ức MU bạn không thể quên <span
+                          aria-hidden="true">*</span></label>
+                      <textarea id="memoryNote" name="memoryNote" rows="3"
+                        class="form-field__input form-field__textarea"
+                        placeholder="Ví dụ: Đêm thức khuya xem Rooney xe đạp chổng ngược, hay ngày Sir Alex nói lời chia tay..."
+                        aria-describedby="memoryNoteError" required></textarea>
+                      <span class="form-field__error" id="memoryNoteError" aria-live="polite"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn--gold btn--full">
+                      In Cuống Vé Ký Ức Old Trafford
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CUỐNG VÉ 3D LẬT 2 MẶT LƯU TRONG LOCALSTORAGE (F5 VẪN CÒN) -->
+          <aside class="ticket-column">
+            <div class="ticket-placeholder" id="ticketPlaceholder">
+              <p class="ticket-placeholder__badge">Quầy in vé Old Trafford</p>
+              <h3 class="ticket-placeholder__title">Cuống Vé Của Bạn Đang Chờ In</h3>
+              <p class="ticket-placeholder__text">
+                Hoàn thành thông tin trên chiếc áo đỏ bên cạnh. Cuống vé cổ điển mang tên, khán đài và ký ức của bạn sẽ
+                được in ngay tại đây để bạn lưu giữ và tải về.
+              </p>
+              <figure class="ticket-preview-img">
+                <img src="assets/images/east-stand.jpg" alt="Mặt tiền khán đài East Stand sân vận động Old Trafford"
+                  width="1280" height="960" loading="lazy">
+              </figure>
+            </div>
+
+            <div class="ticket-result is-hidden" id="ticketResult" role="status" aria-live="polite">
+              <div class="ticket-3d" id="ticket3D">
+                <div class="ticket-3d__inner">
+                  <!-- Mặt trước cuống vé -->
+                  <div class="ticket-3d__face ticket-3d__face--front">
+                    <div class="ticket__head">
+                      <span class="ticket__club">MANCHESTER UNITED · OLD TRAFFORD</span>
+                      <span class="ticket__code" id="ticketCode">#OT-1999</span>
+                    </div>
+                    <h3 class="ticket__title">MATCHDAY MEMORY PASS</h3>
+                    <dl class="ticket__details">
+                      <div class="ticket__row">
+                        <dt>Người giữ vé</dt>
+                        <dd id="ticketName">—</dd>
+                      </div>
+                      <div class="ticket__row">
+                        <dt>Khán đài</dt>
+                        <dd id="ticketStand">—</dd>
+                      </div>
+                      <div class="ticket__row">
+                        <dt>Bậc cảm xúc</dt>
+                        <dd id="ticketMood">—</dd>
+                      </div>
+                      <div class="ticket__row">
+                        <dt>Liên hệ</dt>
+                        <dd id="ticketContact">—</dd>
+                      </div>
+                    </dl>
+                    <p class="ticket__note" id="ticketNote"></p>
+                  </div>
+
+                  <!-- Mặt sau cuống vé -->
+                  <div class="ticket-3d__face ticket-3d__face--back">
+                    <span class="ticket__stamp">OLD TRAFFORD<br>VERIFIED</span>
+                    <p class="ticket__back-quote">
+                      “Dù đi qua bao nhiêu nắng mưa và thăng trầm, Nhà Hát Của Những Giấc Mơ luôn giữ một chỗ ngồi mang
+                      tên bạn.”
+                    </p>
+                    <p class="ticket__saved-at" id="ticketSavedAt">Phát hành tại Nhà Hát Của Những Giấc Mơ</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ticket-actions">
+                <button type="button" class="btn btn--gold" id="downloadTicketBtn">Tải cuống vé (PNG)</button>
+                <button type="button" class="btn btn--primary" id="flipTicketBtn">Lật xem mặt sau vé 3D</button>
+                <button type="button" class="btn btn--outline-dark" id="clearTicketBtn">Hủy vé / Ghi lại</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Trình phát âm thanh thuyết minh nổi giữa cuối màn hình (YouTube IFrame API) -->
+  <aside class="floating-audio" id="floatingAudio" aria-label="Trình phát thuyết minh Lịch sử Manchester United">
+    <!-- Khung YouTube ẩn giữ luồng audio (không dùng display:none để API khởi tạo ổn định) -->
+    <div class="floating-audio__yt-host" aria-hidden="true">
+      <div id="ytAudioPlayer"></div>
+    </div>
+
+    <div class="floating-audio__panel" id="floatingAudioPanel">
+      <div class="floating-audio__top">
+        <div class="floating-audio__meta">
+          <span class="floating-audio__pulse" id="floatingAudioPulse" aria-hidden="true"></span>
+          <div class="floating-audio__titles">
+            <p class="floating-audio__name">Lịch sử hình thành CLB — Manchester United</p>
+            <p class="floating-audio__status" id="floatingAudioStatus">Bấm phát để nghe thuyết minh</p>
+          </div>
+        </div>
+
+        <button type="button" class="floating-audio__icon-btn" id="audioCollapseBtn" aria-label="Thu gọn trình phát âm thanh" title="Thu gọn">
+          −
+        </button>
+      </div>
+
+      <div class="floating-audio__progress-row">
+        <span class="floating-audio__time" id="audioCurrentTime">00:00</span>
+        <label for="audioSeekRange" class="visually-hidden">Tua vị trí phát âm thanh</label>
+        <input type="range" id="audioSeekRange" class="floating-audio__seek" min="0" max="100" value="0" step="1">
+        <span class="floating-audio__time" id="audioDuration">00:00</span>
+      </div>
+
+      <div class="floating-audio__controls">
+        <button type="button" class="floating-audio__btn" id="audioBackBtn" aria-label="Tua lùi 10 giây">−10s</button>
+        <button type="button" class="floating-audio__btn floating-audio__btn--play" id="audioPlayBtn" aria-label="Phát thuyết minh">▶ Phát</button>
+        <button type="button" class="floating-audio__btn" id="audioForwardBtn" aria-label="Tua nhanh 10 giây">+10s</button>
+        <button type="button" class="floating-audio__btn" id="audioSpeedBtn" aria-label="Đổi tốc độ phát">1x</button>
+        <button type="button" class="floating-audio__btn" id="audioMuteBtn" aria-label="Tắt tiếng">Tiếng: Bật</button>
+      </div>
+    </div>
+
+    <button type="button" class="floating-audio__mini is-hidden" id="audioExpandBtn" aria-label="Mở lại trình phát thuyết minh Lịch sử Manchester United" hidden>
+      <span class="floating-audio__pulse" aria-hidden="true"></span>
+      <span>Thuyết minh Lịch sử MU</span>
+    </button>
+  </aside>
+
+  <!-- Nút Back-to-top fixed (Buổi 5) -->
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Quay về đầu trang">↑</a>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <p class="site-footer__brand">THEATRE OF DREAMS ARCHIVE · 1878</p>
+        <p class="site-footer__note">
+          Không gian lưu trữ ký ức dành cho những trái tim yêu màu áo đỏ Manchester United — từ Newton Heath 1878 đến
+          Nhà Hát Của Những Giấc Mơ hôm nay.
+        </p>
+      </div>
+      <p class="site-footer__credits">
+        Tư liệu ảnh lịch sử: Wikimedia Commons · Không gian mô hình 3D: Sketchfab.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

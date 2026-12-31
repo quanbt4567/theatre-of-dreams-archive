@@ -1,0 +1,9 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# Local tooling / deployment metadata
+.vercel
+node_modules/

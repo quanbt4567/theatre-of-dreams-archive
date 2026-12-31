@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 156">
+  <!-- Huy hiệu cổ điển 1973–1998 (MANCHESTER UNITED FOOTBALL CLUB) -->
+  <path d="M14 36 Q70 8 126 36 L118 56 Q70 32 22 56 Z" fill="#e0b338" stroke="#181412" stroke-width="3"/>
+  <text x="70" y="34" text-anchor="middle" fill="#181412" font-family="sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.8">MANCHESTER</text>
+  <circle cx="20" cy="68" r="9" fill="#f5efe6" stroke="#181412" stroke-width="2.2"/>
+  <circle cx="120" cy="68" r="9" fill="#f5efe6" stroke="#181412" stroke-width="2.2"/>
+  <path d="M32 50 L108 50 L103 108 Q70 138 37 108 Z" fill="#e0b338" stroke="#181412" stroke-width="3"/>
+  <path d="M38 56 L102 56 L100 76 L40 76 Z" fill="#b31b1b"/>
+  <path d="M54 72 L86 72 L81 76 L59 76 Z" fill="#e0b338"/>
+  <path d="M62 59 L62 71 M70 57 L70 71 M78 59 L78 71" stroke="#f5efe6" stroke-width="2"/>
+  <path d="M40 78 L100 78 L97 104 Q70 128 43 104 Z" fill="#b31b1b"/>
+  <path d="M70 83 L70 116 M61 85 L61 94 Q70 100 79 94 L79 85" stroke="#e0b338" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M58 99 Q70 89 82 99 Q70 111 58 99 Z" fill="#e0b338"/>
+  <path d="M18 118 Q70 144 122 118 L114 139 Q70 156 26 139 Z" fill="#e0b338" stroke="#181412" stroke-width="3"/>
+  <text x="70" y="139" text-anchor="middle" fill="#181412" font-family="sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.6">FOOTBALL CLUB</text>
+</svg>

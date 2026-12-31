@@ -1,0 +1,3178 @@
+/* ==========================================================================
+   THEATRE OF DREAMS ARCHIVE — STYLE SYSTEM
+   Cấu trúc 4 tầng chuẩn:
+   1. Nền tảng (:root tokens, dark theme tokens, reset, base)
+   2. Linh kiện chung (BEM: container, buttons, badges, section-head)
+   3. Sections (Header, Hero, Munich 1958, Carousel, Memory Grid, 3D, Echoes, Jersey Form & Ticket, Footer)
+   4. Responsive (Mobile-first @media min-width tăng dần gom cuối file)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. NỀN TẢNG: :root TOKENS & RESET
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  /* Bảng màu báo giấy Matchday cổ điển (Light mặc định) */
+  --color-paper: #f3ece1;
+  --color-paper-alt: #e8decb;
+  --color-surface: #fbf7f0;
+  --color-ink: #1a1614;
+  --color-muted: #5a5047;
+  --color-border: #d5c8b4;
+
+  /* Màu bản sắc Quỷ Đỏ & Vàng Đồng danh hiệu */
+  --color-red: #a31919;
+  --color-red-dark: #741010;
+  --color-red-deep: #3d0c0c;
+  --color-gold: #c6953a;
+  --color-gold-bright: #e0b357;
+
+  /* Không khí từng chương cảm xúc */
+  --color-ash: #1c1b1a;
+  --color-ash-panel: #272524;
+  --color-night: #120f0e;
+  --color-night-panel: #1d1816;
+  --color-light-text: #f5efe6;
+  --color-light-muted: #c6bcb0;
+  --color-error: #c22727;
+  --color-error-light: #ffd5d5;
+  --color-pitch: #1f5c35;
+  --color-pitch-stripe: #266b3f;
+
+  /* Typography */
+  --font-display: "Lora", Georgia, serif;
+  --font-condensed: "Oswald", Impact, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  /* Nhịp khoảng cách & Bo góc */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4.5rem;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --container-max: 1160px;
+
+  /* Thang phân tầng Z-index chuẩn Buổi 5 */
+  --z-base: 0;
+  --z-badge: 10;
+  --z-header: 100;
+  --z-progress: 120;
+  --z-floating: 1000;
+
+  /* Biến điều khiển góc xoay mô hình Sân Old Trafford 3D */
+  --stadium-rx: 56deg;
+  --stadium-rz: -32deg;
+}
+
+/* Chế độ Đêm Đèn Pha Old Trafford (đổi toàn trang chỉ qua biến :root — Buổi 5) */
+:root[data-theme="dark"] {
+  --color-paper: #161311;
+  --color-paper-alt: #211c19;
+  --color-surface: #1f1a17;
+  --color-ink: #f4ede3;
+  --color-muted: #bdb2a4;
+  --color-border: #3a322c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold-bright);
+  outline-offset: 3px;
+}
+
+/* Tiện ích ẩn trực quan nhưng giữ lại cho trình đọc màn hình */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1.25rem;
+  clip-path: none;
+  background-color: var(--color-red);
+  color: var(--color-light-text);
+  z-index: var(--z-floating);
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   2. LINH KIỆN CHUNG (BEM)
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+
+.chapter {
+  position: relative;
+  padding: var(--space-xl) 0;
+  overflow-x: clip;
+}
+
+.chapter--paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.chapter--ash {
+  background-color: var(--color-ash);
+  color: var(--color-light-text);
+}
+
+.chapter--floodlight {
+  background-color: var(--color-night);
+  color: var(--color-light-text);
+}
+
+.chapter--crimson {
+  background-color: var(--color-red-deep);
+  color: var(--color-light-text);
+}
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: var(--space-lg);
+}
+
+.chapter-meta {
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-sm);
+  color: var(--color-ink);
+}
+
+.section-title--light {
+  color: var(--color-light-text);
+}
+
+/* Gạch chân vàng trượt trái -> phải khi hover (Buổi 8 ::after) */
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-gold);
+  transform: scaleX(0.28);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.section-title:hover::after {
+  transform: scaleX(1);
+}
+
+.section-intro {
+  color: var(--color-muted);
+  max-width: 65ch;
+}
+
+.section-head--light .section-intro {
+  color: var(--color-light-muted);
+}
+
+/* Nút bấm chuẩn chạm >= 44px */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--sm {
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background-color: var(--color-red);
+  color: var(--color-light-text);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-red-dark);
+}
+
+.btn--gold {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+  font-weight: 700;
+}
+
+.btn--gold:hover {
+  background-color: var(--color-gold-bright);
+}
+
+.btn--ghost {
+  background-color: rgba(18, 15, 14, 0.55);
+  color: var(--color-light-text);
+  border-color: rgba(245, 239, 230, 0.55);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-light-text);
+  color: var(--color-night);
+}
+
+.btn--memorial {
+  background-color: var(--color-light-text);
+  color: var(--color-ash);
+}
+
+.btn--memorial:hover {
+  background-color: var(--color-gold-bright);
+  color: var(--color-night);
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  color: var(--color-light-text);
+  border-color: rgba(245, 239, 230, 0.35);
+}
+
+.btn--outline-light:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-bright);
+}
+
+.btn--gold-outline {
+  background-color: transparent;
+  color: var(--color-gold-bright);
+  border-color: var(--color-gold);
+}
+
+.btn--gold-outline:hover {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.btn--outline-dark {
+  background-color: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--color-red);
+  color: var(--color-red);
+}
+
+/* Badge gắn góc ảnh (Buổi 5: Cha relative - Con absolute) */
+.card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: var(--z-badge);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-light-text);
+}
+
+.card-badge--red {
+  background-color: var(--color-red);
+}
+
+.card-badge--gold {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.card-badge--ash {
+  background-color: rgba(20, 19, 18, 0.88);
+  border: 1px solid rgba(245, 239, 230, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   3. SECTIONS
+   -------------------------------------------------------------------------- */
+
+/* --- Thanh tiến trình cuộn trang (Modern Web Guidance scroll() + JS fallback) --- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: var(--z-progress);
+  background-color: rgba(18, 15, 14, 0.25);
+}
+
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(90deg, var(--color-red), var(--color-gold-bright));
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .scroll-progress__bar {
+      animation: grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* --- Header Sticky --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: rgba(18, 15, 14, 0.94);
+  color: var(--color-light-text);
+  border-bottom: 1px solid rgba(198, 149, 58, 0.35);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 68px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand__crest {
+  width: 36px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.brand__sub {
+  display: none;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--color-light-muted);
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-nav__link {
+  font-size: 0.88rem;
+  white-space: nowrap;
+  color: var(--color-light-muted);
+  transition: color 0.2s ease;
+}
+
+.site-nav__link:hover {
+  color: var(--color-gold-bright);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.site-header__cta {
+  display: none;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(198, 149, 58, 0.45);
+  border-radius: 999px;
+  color: var(--color-light-text);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(198, 149, 58, 0.22);
+}
+
+.theme-toggle__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-gold-bright);
+}
+
+/* --- KHUNG 0: HERO --- */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  color: var(--color-light-text);
+  background-color: var(--color-night);
+  overflow: hidden;
+  padding: var(--space-xl) 0 4rem;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(18%) contrast(1.06) brightness(0.62);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    180deg,
+    rgba(18, 15, 14, 0.65) 0%,
+    rgba(18, 15, 14, 0.48) 45%,
+    rgba(28, 27, 26, 0.96) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.hero__date {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+  font-size: 0.92rem;
+  margin-bottom: var(--space-sm);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-bottom: var(--space-md);
+}
+
+.hero__lead {
+  font-size: 1.05rem;
+  color: var(--color-light-text);
+  max-width: 62ch;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.mood-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(245, 239, 230, 0.2);
+}
+
+.mood-strip__item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem 0.85rem;
+  background-color: rgba(18, 15, 14, 0.55);
+  border-left: 2px solid var(--color-gold);
+}
+
+.mood-strip__year {
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  color: var(--color-gold-bright);
+}
+
+.mood-strip__mood {
+  font-size: 0.82rem;
+  color: var(--color-light-muted);
+}
+
+.hero__cue {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--color-light-muted);
+}
+
+.hero__cue-line {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--color-gold-bright);
+  border-bottom: 2px solid var(--color-gold-bright);
+  transform: rotate(45deg);
+}
+
+/* --- KHUNG 1: MUNICH 1958 -> WEMBLEY 1968 --- */
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 38% 42%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(3px 3px at 66% 24%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 84% 62%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(2px 2px at 24% 78%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(3px 3px at 54% 85%, rgba(255, 255, 255, 0.45), transparent);
+  background-size: 320px 320px;
+}
+
+.snow-layer--active {
+  opacity: 0.75;
+}
+
+.munich-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.munich-memorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--color-ash-panel);
+  border: 1px solid rgba(245, 239, 230, 0.14);
+  border-radius: var(--radius-md);
+}
+
+.munich-clock-box__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-light-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.munich-clock-face {
+  padding: var(--space-md);
+  background-color: #111010;
+  border: 1px solid rgba(245, 239, 230, 0.16);
+  border-left: 4px solid var(--color-gold);
+  margin-bottom: var(--space-md);
+}
+
+.munich-clock-face__time {
+  display: block;
+  font-family: var(--font-condensed);
+  font-size: 3.2rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--color-light-text);
+  margin-bottom: 0.5rem;
+}
+
+.munich-clock-face__status {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--color-light-muted);
+}
+
+.munich-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: var(--space-md);
+}
+
+.munich-log__step {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid rgba(245, 239, 230, 0.2);
+  opacity: 0.65;
+  transition: opacity 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.munich-log__step--active {
+  opacity: 1;
+  background-color: rgba(163, 25, 25, 0.22);
+  border-left-color: var(--color-gold-bright);
+}
+
+.munich-log__time {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  color: var(--color-gold-bright);
+  flex-shrink: 0;
+}
+
+.munich-log__desc {
+  font-size: 0.9rem;
+}
+
+.munich-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.babes-tribute {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background-color: rgba(12, 11, 11, 0.65);
+  border: 1px solid rgba(198, 149, 58, 0.28);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.5s ease, background-color 0.5s ease;
+}
+
+.babes-tribute--lit {
+  border-color: var(--color-gold-bright);
+  background-color: rgba(34, 24, 18, 0.85);
+}
+
+.babes-tribute__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-gold-bright);
+  margin-bottom: var(--space-sm);
+}
+
+.babes-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 1rem;
+  margin-bottom: var(--space-md);
+}
+
+.babes-list__item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(245, 239, 230, 0.1);
+  font-size: 0.88rem;
+}
+
+.babes-list__item span {
+  font-size: 0.78rem;
+  color: var(--color-light-muted);
+}
+
+.babes-tribute__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-light-muted);
+}
+
+.heritage-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.vintage-frame {
+  background-color: var(--color-ash-panel);
+  border: 1px solid rgba(245, 239, 230, 0.16);
+  padding: 0.85rem;
+}
+
+.vintage-frame__media {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.vintage-frame__media img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.vintage-frame--mono .vintage-frame__media img {
+  filter: grayscale(92%) contrast(1.08);
+}
+
+.vintage-frame--mono:hover .vintage-frame__media img {
+  filter: grayscale(25%) sepia(20%);
+  transform: scale(1.03);
+}
+
+.vintage-frame--dawn .vintage-frame__media img {
+  filter: sepia(22%) saturate(1.1);
+}
+
+.vintage-frame--dawn:hover .vintage-frame__media img {
+  filter: sepia(0%) saturate(1.15);
+  transform: scale(1.03);
+}
+
+.vintage-frame__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vintage-frame__caption strong {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--color-light-text);
+}
+
+.vintage-frame__caption span {
+  font-size: 0.88rem;
+  color: var(--color-light-muted);
+}
+
+/* Phim tư liệu gốc 1958 trong Chương I */
+.archive-film {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background-color: #131211;
+  border: 1px solid rgba(198, 149, 58, 0.32);
+  border-radius: var(--radius-md);
+  align-items: center;
+}
+
+.archive-film__video {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(245, 239, 230, 0.2);
+  background-color: #000000;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.archive-film__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin-bottom: 0.55rem;
+}
+
+.archive-film__desc {
+  font-size: 0.92rem;
+  color: var(--color-light-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.archive-transcript {
+  padding: 0.65rem 0.85rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-left: 3px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+}
+
+.archive-transcript__summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-gold-bright);
+}
+
+.archive-transcript__body {
+  margin-top: 0.55rem;
+  font-size: 0.86rem;
+  color: var(--color-light-muted);
+}
+
+/* --- KHUNG 2: CAROUSEL MÁY CHIẾU 4 ĐÊM THĂNG TRẦM --- */
+.projector {
+  background-color: var(--color-night-panel);
+  border: 1px solid rgba(198, 149, 58, 0.35);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.projector__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+.projector__signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.projector__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+}
+
+.projector__clock {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.12em;
+  color: var(--color-gold-bright);
+  font-size: 0.95rem;
+}
+
+.projector__status {
+  font-family: var(--font-condensed);
+  font-size: 0.92rem;
+  color: var(--color-light-muted);
+}
+
+.slide {
+  display: none;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.slide--active {
+  display: grid;
+}
+
+.slide__media {
+  position: relative;
+  overflow: hidden;
+  border: 4px solid rgba(245, 239, 230, 0.12);
+}
+
+.slide__media img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.slide__tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.slide__tag--red {
+  background-color: var(--color-red);
+  color: var(--color-light-text);
+}
+
+.slide__tag--gold {
+  background-color: var(--color-gold);
+  color: var(--color-night);
+}
+
+.slide__tag--ash {
+  background-color: rgba(20, 19, 18, 0.9);
+  color: var(--color-light-text);
+  border: 1px solid rgba(245, 239, 230, 0.35);
+}
+
+.slide__year {
+  font-family: var(--font-condensed);
+  color: var(--color-gold-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.slide__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  margin-bottom: var(--space-sm);
+}
+
+.slide__text {
+  color: var(--color-light-muted);
+}
+
+.projector__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+.projector__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.projector__dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dot {
+  min-height: 38px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background-color: transparent;
+  color: var(--color-light-muted);
+  font-family: var(--font-condensed);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.dot--active,
+.dot:hover {
+  background-color: var(--color-red);
+  border-color: var(--color-gold);
+  color: var(--color-light-text);
+}
+
+/* --- KHUNG 3: HỘP KÝ ỨC THĂNG TRẦM (GRID + FILTER + 3D FLIP POLAROID) --- */
+.archive-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn--active {
+  background-color: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-light-text);
+}
+
+.search-box__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  font-size: max(1rem, 1em);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.archive-count {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* Thẻ Polaroid 3D lật 2 mặt (perspective + preserve-3d) */
+.memory-card {
+  perspective: 1100px;
+  min-height: 390px;
+}
+
+.memory-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.memory-card--flipped .memory-card__inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.memory-card__face--front {
+  transition: transform 0.22s ease;
+}
+
+.memory-card:hover .memory-card__face--front {
+  transform: translateY(-4px);
+}
+
+.memory-card__face--back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  background-color: var(--color-night-panel);
+  color: var(--color-light-text);
+  border-color: var(--color-gold);
+  padding: var(--space-md);
+}
+
+.memory-card__media {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+}
+
+.memory-card__media img {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+  filter: sepia(16%) contrast(1.04);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.memory-card:hover .memory-card__media img {
+  filter: sepia(0%) contrast(1.06);
+  transform: scale(1.03);
+}
+
+.memory-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.memory-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+}
+
+.memory-card__excerpt {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-bottom: auto;
+}
+
+.memory-card__flip-btn {
+  align-self: flex-start;
+  margin-top: 0.85rem;
+  padding: 0.45rem 0;
+  min-height: 40px;
+  background: transparent;
+  border: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-red);
+  cursor: pointer;
+}
+
+.memory-card__face--back .memory-card__flip-btn {
+  color: var(--color-gold-bright);
+}
+
+.memory-card__back-meta {
+  font-family: var(--font-condensed);
+  color: var(--color-gold-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.memory-card__back-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0.45rem 0;
+}
+
+.memory-card__story {
+  font-size: 0.94rem;
+  color: var(--color-light-muted);
+  margin-bottom: auto;
+}
+
+.archive-empty {
+  padding: var(--space-md);
+  text-align: center;
+  background-color: var(--color-paper-alt);
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted);
+}
+
+/* --- KHUNG 3.5: KHO TỦ ĐỒ CÁC BỘ ÁO ĐẤU MU QUA TỪNG THỜI KỲ --- */
+.locker-rack {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  margin-bottom: var(--space-md);
+}
+
+.locker-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.7rem 0.85rem;
+  background-color: var(--color-ash-panel);
+  border: 1px solid rgba(245, 239, 230, 0.16);
+  border-radius: var(--radius-sm);
+  color: var(--color-light-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.locker-slot:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-2px);
+}
+
+.locker-slot--active {
+  background-color: rgba(163, 25, 25, 0.34);
+  border-color: var(--color-gold-bright);
+}
+
+.locker-slot__swatch {
+  width: 34px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 0.2rem;
+}
+
+.locker-slot__swatch--1878 {
+  background-image: linear-gradient(90deg, #165b33 50%, #e0b338 50%);
+}
+
+.locker-slot__swatch--1902 {
+  background-image: linear-gradient(90deg, #b51d1d 72%, #f5efe6 72%);
+}
+
+.locker-slot__swatch--1968 {
+  background-image: linear-gradient(90deg, #123c8a 75%, #f5efe6 75%);
+}
+
+.locker-slot__swatch--1992 {
+  background-image: linear-gradient(90deg, #a31919 65%, #161413 65% 82%, #f5efe6 82%);
+}
+
+.locker-slot__swatch--1999 {
+  background-image: linear-gradient(90deg, #b51515 62%, #181615 62% 80%, #f5efe6 80%);
+}
+
+.locker-slot__swatch--2008 {
+  background-image: linear-gradient(90deg, #981313 78%, #ffffff 78% 88%, #181615 88%);
+}
+
+.locker-slot__year {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  color: var(--color-gold-bright);
+  line-height: 1;
+}
+
+.locker-slot__name {
+  font-size: 0.82rem;
+  color: var(--color-light-muted);
+}
+
+.locker-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.locker-cabinet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background-color: #151312;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(198, 149, 58, 0.04) 0 2px,
+    transparent 2px 36px
+  );
+  border: 2px solid rgba(198, 149, 58, 0.38);
+  border-radius: var(--radius-md);
+}
+
+.locker-cabinet__hanger {
+  width: 112px;
+  height: 18px;
+  border: 3px solid var(--color-gold);
+  border-bottom: 0;
+  border-radius: 56px 56px 0 0;
+  margin-bottom: -4px;
+}
+
+/* Bộ Full Kit kiểu Wikipedia (Áo + Quần + Tất) */
+.kit-full {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.kit-model {
+  position: relative;
+  width: 184px;
+  height: 214px;
+  transition: transform 0.35s ease;
+}
+
+.kit-shorts {
+  display: flex;
+  gap: 6px;
+  width: 124px;
+  height: 54px;
+}
+
+.kit-shorts__leg {
+  flex: 1;
+  background-color: #f5efe6;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  border-radius: 3px 3px 6px 6px;
+  transition: background-color 0.35s ease;
+}
+
+.kit-socks {
+  display: flex;
+  justify-content: space-between;
+  width: 82px;
+  height: 50px;
+}
+
+.kit-socks__item {
+  width: 24px;
+  height: 100%;
+  background-color: #181615;
+  border-top: 6px solid #a31919;
+  border-radius: 2px 2px 6px 6px;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Màu quần & tất chính xác theo từng thời kỳ (chuẩn Wikipedia) */
+.kit-model--1878 .kit-shorts__leg {
+  background-color: #f5efe6;
+}
+.kit-model--1878 .kit-socks__item {
+  background-color: #181615;
+  border-top-color: #165b33;
+}
+
+.kit-model--1902 .kit-shorts__leg,
+.kit-model--1992 .kit-shorts__leg,
+.kit-model--1999 .kit-shorts__leg {
+  background-color: #f5efe6;
+}
+.kit-model--1902 .kit-socks__item,
+.kit-model--1992 .kit-socks__item,
+.kit-model--1999 .kit-socks__item {
+  background-color: #181615;
+  border-top-color: #b51d1d;
+}
+
+.kit-model--1968 .kit-shorts__leg {
+  background-color: #123c8a;
+  border-color: #f5efe6;
+}
+.kit-model--1968 .kit-socks__item {
+  background-color: #123c8a;
+  border-top-color: #f5efe6;
+}
+
+.kit-model--2008 .kit-shorts__leg {
+  background-color: #ffffff;
+}
+.kit-model--2008 .kit-socks__item {
+  background-color: #181615;
+  border-top-color: #ffffff;
+}
+
+.kit-model:hover {
+  transform: scale(1.03);
+}
+
+.kit-model__collar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 78px;
+  height: 24px;
+  transform: translateX(-50%);
+  z-index: 4;
+  border-radius: 4px 4px 18px 18px;
+  border: 3px solid #1a1614;
+  background-color: #f5efe6;
+}
+
+.kit-model__sleeve {
+  position: absolute;
+  top: 16px;
+  width: 58px;
+  height: 102px;
+  border-radius: 16px 16px 6px 6px;
+  border-bottom: 8px solid #f5efe6;
+  z-index: 1;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.kit-model__sleeve--left {
+  left: -34px;
+  transform: rotate(24deg);
+}
+
+.kit-model__sleeve--right {
+  right: -34px;
+  transform: rotate(-24deg);
+}
+
+.kit-model__torso {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  border-radius: 22px 22px 10px 10px;
+  overflow: hidden;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.35s ease;
+}
+
+.kit-model__pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.kit-model__zip {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 4px;
+  height: 0;
+  transform: translateX(-50%);
+  background-color: #181615;
+  transition: height 0.25s ease;
+}
+
+.kit-model__badge {
+  position: absolute;
+  top: 44px;
+  right: 22px;
+  width: 36px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+
+.kit-model__maker {
+  position: absolute;
+  top: 52px;
+  left: 22px;
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  padding: 0.12rem 0.35rem;
+  background-color: rgba(18, 15, 14, 0.55);
+  color: #f5efe6;
+  border-radius: 2px;
+}
+
+.kit-model__number {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  font-family: var(--font-condensed);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* 6 Biến thể màu sắc & họa tiết áo đấu theo từng thời kỳ */
+.kit-model--1878 .kit-model__torso {
+  background-image: linear-gradient(90deg, #165b33 50%, #e0b338 50%);
+}
+.kit-model--1878 .kit-model__sleeve--left {
+  background-color: #165b33;
+  border-bottom-color: #e0b338;
+}
+.kit-model--1878 .kit-model__sleeve--right {
+  background-color: #e0b338;
+  border-bottom-color: #165b33;
+}
+.kit-model--1878 .kit-model__collar {
+  background-color: #165b33;
+  border-color: #e0b338;
+}
+.kit-model--1878 .kit-model__zip {
+  height: 30px;
+  background-color: #f5efe6;
+  border-left: 2px dotted #1a1614;
+}
+
+.kit-model--1902 .kit-model__torso,
+.kit-model--1902 .kit-model__sleeve {
+  background-color: #b51d1d;
+  border-bottom-color: #f5efe6;
+}
+.kit-model--1902 .kit-model__collar {
+  background-color: #f5efe6;
+  border-color: #b51d1d;
+}
+
+.kit-model--1968 .kit-model__torso,
+.kit-model--1968 .kit-model__sleeve {
+  background-color: #123c8a;
+  border-bottom-color: #f5efe6;
+}
+.kit-model--1968 .kit-model__collar {
+  background-color: #123c8a;
+  border-color: #f5efe6;
+  border-radius: 0 0 40px 40px;
+}
+
+.kit-model--1992 .kit-model__torso,
+.kit-model--1992 .kit-model__sleeve {
+  background-color: #a31919;
+  border-bottom-color: #181615;
+}
+.kit-model--1992 .kit-model__pattern {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0 14px,
+    rgba(0, 0, 0, 0.08) 14px 28px
+  );
+}
+.kit-model--1992 .kit-model__collar {
+  height: 30px;
+  top: -8px;
+  background-color: #f5efe6;
+  border: 3px solid #181615;
+}
+
+.kit-model--1999 .kit-model__torso,
+.kit-model--1999 .kit-model__sleeve {
+  background-color: #b51515;
+  border-bottom-color: #181615;
+}
+.kit-model--1999 .kit-model__pattern {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0 100px,
+    rgba(255, 255, 255, 0.14) 100px 104px,
+    transparent 104px
+  );
+}
+.kit-model--1999 .kit-model__collar {
+  background-color: #181615;
+  border-color: #f5efe6;
+}
+.kit-model--1999 .kit-model__zip {
+  height: 34px;
+  background-color: #f5efe6;
+}
+
+.kit-model--2008 .kit-model__torso,
+.kit-model--2008 .kit-model__sleeve {
+  background-color: #981313;
+  border-bottom-color: #181615;
+}
+.kit-model--2008 .kit-model__pattern {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0 47%,
+    rgba(255, 255, 255, 0.25) 47% 53%,
+    transparent 53%
+  );
+}
+.kit-model--2008 .kit-model__collar {
+  background-color: #981313;
+  border-color: #181615;
+  border-radius: 0 0 40px 40px;
+}
+
+.kit-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--space-md);
+}
+
+.kit-palette__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--color-light-muted);
+}
+
+.kit-palette__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.kit-dossier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-ash-panel);
+  border: 1px solid rgba(245, 239, 230, 0.16);
+  border-radius: var(--radius-md);
+}
+
+.kit-dossier__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-condensed);
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+.kit-dossier__maker {
+  color: var(--color-light-muted);
+}
+
+.kit-dossier__title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.25;
+}
+
+.kit-dossier__subtitle {
+  font-family: var(--font-condensed);
+  font-size: 0.88rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+  margin-bottom: 0.3rem;
+}
+
+.kit-dossier__text {
+  font-size: 0.94rem;
+  color: var(--color-light-muted);
+}
+
+.kit-specs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+.kit-specs__item {
+  padding: 0.55rem 0.75rem;
+  background-color: rgba(18, 15, 14, 0.45);
+  border-left: 3px solid var(--color-gold);
+}
+
+.kit-specs__item dt {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-light-muted);
+}
+
+.kit-specs__item dd {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-light-text);
+}
+
+/* --- KHUNG 4: MÔ HÌNH 3D OLD TRAFFORD (CSS THUẦN) & SKETCHFAB CÚP 3D --- */
+.showcase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: var(--space-md);
+}
+
+.showcase-tab {
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--color-light-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.showcase-tab--active,
+.showcase-tab:hover {
+  background-color: var(--color-red);
+  border-color: var(--color-gold);
+  color: var(--color-light-text);
+}
+
+.stadium-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.stadium-viewport {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background-color: var(--color-night-panel);
+  border: 1px solid rgba(198, 149, 58, 0.35);
+  border-radius: var(--radius-md);
+}
+
+.stadium-scene {
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.stadium-base {
+  position: relative;
+  width: 240px;
+  height: 165px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--stadium-rx)) rotateZ(var(--stadium-rz));
+  transition: transform 0.65s ease;
+}
+
+.stadium-base--spinning {
+  transition: none;
+}
+
+/* Mặt sân cỏ kẻ sọc Old Trafford */
+.stadium-pitch {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-pitch) 0 20px,
+    var(--color-pitch-stripe) 20px 40px
+  );
+  border: 3px solid rgba(245, 239, 230, 0.9);
+  box-shadow: 0 24px 45px rgba(0, 0, 0, 0.75);
+}
+
+.pitch-halfway {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: rgba(245, 239, 230, 0.85);
+}
+
+.pitch-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  border: 2px solid rgba(245, 239, 230, 0.85);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pitch-box {
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 76px;
+  border: 2px solid rgba(245, 239, 230, 0.85);
+  transform: translateY(-50%);
+}
+
+.pitch-box--left {
+  left: 0;
+  border-left: 0;
+}
+
+.pitch-box--right {
+  right: 0;
+  border-right: 0;
+}
+
+/* 4 Khán đài dựng nổi 3D */
+.stand {
+  position: absolute;
+  border: 2px solid var(--color-gold);
+  background-image: linear-gradient(180deg, #b81d1d 0%, #6f0f0f 100%);
+  color: var(--color-light-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.2rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stand--active,
+.stand:hover {
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 0 20px rgba(224, 179, 87, 0.65);
+}
+
+.stand__label {
+  font-family: var(--font-condensed);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.stand--north {
+  width: 244px;
+  height: 54px;
+  top: -54px;
+  left: -2px;
+  transform-origin: bottom center;
+  transform: rotateX(-64deg);
+}
+
+.stand--south {
+  width: 244px;
+  height: 44px;
+  bottom: -44px;
+  left: -2px;
+  transform-origin: top center;
+  transform: rotateX(68deg);
+}
+
+.stand--west {
+  width: 169px;
+  height: 46px;
+  top: 50%;
+  left: -107px;
+  transform-origin: bottom center;
+  transform: translateY(-100%) rotateZ(-90deg) rotateX(-64deg);
+}
+
+.stand--east {
+  width: 169px;
+  height: 46px;
+  top: 50%;
+  right: -107px;
+  transform-origin: bottom center;
+  transform: translateY(-100%) rotateZ(90deg) rotateX(-64deg);
+}
+
+/* 4 Cột đèn pha 4 góc sân */
+.floodlight {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-gold-bright);
+  box-shadow: 0 0 18px 6px rgba(245, 224, 165, 0.75);
+  transform: translateZ(48px);
+}
+
+.floodlight--nw { top: -18px; left: -18px; }
+.floodlight--ne { top: -18px; right: -18px; }
+.floodlight--sw { bottom: -18px; left: -18px; }
+.floodlight--se { bottom: -18px; right: -18px; }
+
+.stadium-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(245, 239, 230, 0.12);
+}
+
+.stadium-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.preset-btn {
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background-color: transparent;
+  color: var(--color-light-text);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.preset-btn--active,
+.preset-btn:hover {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-night);
+  font-weight: 600;
+}
+
+.stadium-slider {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--color-light-muted);
+}
+
+.stadium-slider input {
+  flex: 1;
+  min-width: 160px;
+  accent-color: var(--color-gold);
+}
+
+.stand-story {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  background-color: var(--color-night-panel);
+  border: 1px solid rgba(198, 149, 58, 0.35);
+  border-radius: var(--radius-md);
+}
+
+.stand-story__tag {
+  font-family: var(--font-condensed);
+  color: var(--color-gold-bright);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+.stand-story__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+
+.stand-story__text {
+  color: var(--color-light-muted);
+  margin-bottom: var(--space-md);
+}
+
+.stand-story__mood {
+  padding: 0.65rem 0.9rem;
+  background-color: rgba(163, 25, 25, 0.24);
+  border-left: 3px solid var(--color-gold);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-md);
+}
+
+.trophy-honors {
+  margin-top: auto;
+  padding: 0.75rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(198, 149, 58, 0.28);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--color-gold-bright);
+  line-height: 1.55;
+}
+
+.stand-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.stand-chip {
+  min-height: 38px;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background-color: transparent;
+  color: var(--color-light-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.stand-chip--active,
+.stand-chip:hover {
+  border-color: var(--color-gold);
+  background-color: var(--color-red);
+  color: var(--color-light-text);
+}
+
+/* Khung nhúng Sketchfab 3D */
+.sketchfab-frame {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  width: 100%;
+  height: 320px;
+  background-color: #0e0c0b;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sketchfab-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sketchfab-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.sketchfab-caption {
+  font-size: 0.88rem;
+  color: var(--color-light-muted);
+}
+
+/* --- KHUNG 5: TIẾNG VỌNG TỪ KHÁN ĐÀI (ÂM THANH, VIDEO & TRÍCH DẪN) --- */
+.media-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.audio-deck,
+.video-reel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: var(--space-md);
+  background-color: rgba(18, 15, 14, 0.52);
+  border: 1px solid rgba(198, 149, 58, 0.35);
+  border-radius: var(--radius-md);
+}
+
+.audio-deck__head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.audio-deck__reel {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--color-gold);
+  background-image: radial-gradient(circle, var(--color-gold-bright) 0 5px, #1a1614 6px 14px, var(--color-red) 15px);
+  flex-shrink: 0;
+}
+
+.audio-deck__tag {
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold-bright);
+  margin-bottom: 0.2rem;
+}
+
+.audio-deck__title,
+.video-reel__title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.audio-deck__desc,
+.video-reel__desc {
+  font-size: 0.9rem;
+  color: var(--color-light-muted);
+}
+
+.audio-deck__player {
+  width: 100%;
+  margin-top: auto;
+}
+
+.video-reel__embed {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(198, 149, 58, 0.35);
+  background-color: #0e0c0b;
+  overflow: hidden;
+}
+
+.video-reel__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-reel__caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.echo-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.echo-item {
+  position: relative;
+  padding: var(--space-md) var(--space-md) var(--space-md) 2.2rem;
+  background-color: rgba(18, 15, 14, 0.35);
+  border-left: 3px solid var(--color-gold);
+}
+
+.echo-item:nth-child(even) {
+  background-color: rgba(18, 15, 14, 0.58);
+  border-left-color: var(--color-light-text);
+}
+
+.echo-item::before {
+  content: "";
+  position: absolute;
+  top: 1.85rem;
+  left: -7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--color-gold-bright);
+}
+
+.echo-item__year {
+  display: inline-block;
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  color: var(--color-gold-bright);
+  margin-bottom: 0.45rem;
+}
+
+.echo-item__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.echo-item__author {
+  font-style: normal;
+  font-size: 0.86rem;
+  color: var(--color-light-muted);
+}
+
+/* --- KHUNG 6: CHIẾC ÁO ĐỎ BAY PHẬP PHỒNG + FORM VALIDATION + CUỐNG VÉ 3D --- */
+.jersey-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.jersey-stage {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.jersey-wrapper {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+  transform-origin: top center;
+}
+
+/* Cổ áo dựng retro trắng-đen kiểu 1999 */
+.jersey__collar {
+  position: relative;
+  width: 170px;
+  height: 44px;
+  margin: 0 auto -12px;
+  z-index: 4;
+}
+
+.jersey__collar-flap {
+  position: absolute;
+  top: 0;
+  width: 82px;
+  height: 42px;
+  background-color: #f7f3ec;
+  border: 3px solid #181413;
+}
+
+.jersey__collar-flap--left {
+  left: 0;
+  transform: skewX(18deg) rotate(-6deg);
+  border-radius: 6px 4px 0 12px;
+}
+
+.jersey__collar-flap--right {
+  right: 0;
+  transform: skewX(-18deg) rotate(6deg);
+  border-radius: 4px 6px 12px 0;
+}
+
+.jersey__neck-v {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 44px;
+  height: 28px;
+  background-color: #181413;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Hai tay áo đỏ viền trắng-đen */
+.jersey__sleeve {
+  display: none;
+  position: absolute;
+  top: 32px;
+  width: 82px;
+  height: 145px;
+  background-color: var(--color-red);
+  border: 2px solid var(--color-red-dark);
+  border-bottom: 12px solid #f7f3ec;
+  z-index: 1;
+}
+
+.jersey__sleeve--left {
+  left: -50px;
+  transform: rotate(22deg);
+  border-radius: 24px 0 8px 10px;
+}
+
+.jersey__sleeve--right {
+  right: -50px;
+  transform: rotate(-22deg);
+  border-radius: 0 24px 10px 8px;
+}
+
+/* Thân áo vải đỏ kẻ sọc dọc retro */
+.jersey__body {
+  position: relative;
+  z-index: 2;
+  padding: 2.2rem var(--space-md) var(--space-md);
+  color: var(--color-light-text);
+  background-color: var(--color-red);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0 18px,
+    rgba(0, 0, 0, 0.06) 18px 36px
+  );
+  border: 2px solid var(--color-red-dark);
+  border-top: 6px solid #181413;
+  border-radius: 26px 26px 14px 14px;
+  box-shadow: 0 22px 42px rgba(26, 22, 20, 0.24);
+  overflow: hidden;
+}
+
+/* Vệt ánh sáng lướt qua vải áo khi bay phập phồng */
+.jersey__body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 48%,
+    transparent 74%
+  );
+  transform: translateX(-100%);
+}
+
+.jersey__crest-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.mu-crest {
+  width: 92px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.42));
+  margin-bottom: 0.5rem;
+}
+
+.jersey__tagline {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.86rem;
+  color: var(--color-gold-bright);
+  margin-bottom: 0.65rem;
+}
+
+.jersey__toggle-btn {
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 239, 230, 0.45);
+  background-color: rgba(18, 15, 14, 0.28);
+  color: var(--color-light-text);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+/* Form trên thân áo: ban đầu khép gọn, cuộn xuống thêm .is-revealed sẽ mở ra mượt mà */
+.jersey__form-wrap {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(-10px);
+  transition: max-height 0.7s ease, opacity 0.55s ease, transform 0.55s ease;
+}
+
+.jersey-stage--revealed .jersey__form-wrap {
+  max-height: 1100px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jersey-form {
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(245, 239, 230, 0.25);
+}
+
+.jersey-form__heading {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 0.95rem;
+}
+
+.form-field__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-light-text);
+}
+
+.form-field__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  font-size: max(1rem, 1em);
+  line-height: 1.3;
+  background-color: rgba(18, 15, 14, 0.34);
+  border: 1px solid rgba(245, 239, 230, 0.42);
+  border-radius: var(--radius-sm);
+  color: var(--color-light-text);
+}
+
+select.form-field__input {
+  height: 48px;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 46px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form-field__input option {
+  background-color: var(--color-night);
+  color: var(--color-light-text);
+}
+
+.form-field__input::placeholder {
+  color: rgba(245, 239, 230, 0.62);
+}
+
+.form-field__input--invalid {
+  border-color: var(--color-gold-bright);
+  background-color: rgba(18, 15, 14, 0.58);
+}
+
+.form-field__textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.form-field__error {
+  min-height: 1.15em;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-error-light);
+}
+
+/* Cột Cuống Vé 3D Matchday */
+.ticket-placeholder {
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.ticket-placeholder__badge {
+  display: inline-block;
+  font-family: var(--font-condensed);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin-bottom: 0.5rem;
+}
+
+.ticket-placeholder__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.ticket-placeholder__text {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+.ticket-preview-img img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  filter: sepia(20%);
+}
+
+/* Cuống vé 3D lật 2 mặt (khuyết tròn 2 bên bằng ::before / ::after — Buổi 8) */
+.ticket-3d {
+  perspective: 1100px;
+  min-height: 360px;
+  margin-bottom: var(--space-sm);
+}
+
+.ticket-3d__inner {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  transform-style: preserve-3d;
+  transition: transform 0.65s ease;
+}
+
+.ticket-3d--flipped .ticket-3d__inner {
+  transform: rotateY(180deg);
+}
+
+.ticket-3d__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  padding: var(--space-md);
+  background-color: #f7efe0;
+  color: #1a1614;
+  border: 2px dashed var(--color-red);
+  border-radius: var(--radius-md);
+  box-shadow: 0 14px 30px rgba(26, 22, 20, 0.16);
+}
+
+.ticket-3d__face::before,
+.ticket-3d__face::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-paper);
+  transform: translateY(-50%);
+}
+
+.ticket-3d__face::before {
+  left: -13px;
+}
+
+.ticket-3d__face::after {
+  right: -13px;
+}
+
+.ticket-3d__face--back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: var(--color-night-panel);
+  color: var(--color-light-text);
+  border-color: var(--color-gold);
+}
+
+.ticket__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--color-red);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d4c6b0;
+  margin-bottom: 0.75rem;
+}
+
+.ticket__title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.ticket__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.ticket__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  border-bottom: 1px dotted #cbbba3;
+  padding-bottom: 0.3rem;
+}
+
+.ticket__row dt {
+  color: #665b50;
+}
+
+.ticket__row dd {
+  font-weight: 600;
+  text-align: right;
+}
+
+.ticket__note {
+  padding: 0.6rem 0.75rem;
+  background-color: #ede2ce;
+  border-left: 3px solid var(--color-red);
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+.ticket__stamp {
+  display: inline-block;
+  padding: 0.65rem 1.2rem;
+  border: 3px double var(--color-gold-bright);
+  color: var(--color-gold-bright);
+  font-family: var(--font-condensed);
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  transform: rotate(-8deg);
+  margin-bottom: var(--space-md);
+}
+
+.ticket__back-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  max-width: 30ch;
+  margin-bottom: var(--space-sm);
+}
+
+.ticket__saved-at {
+  font-size: 0.8rem;
+  color: var(--color-light-muted);
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* --- Trình phát âm thanh thuyết minh nổi giữa màn hình (Buổi 5: position fixed + translateX) --- */
+.floating-audio {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(0);
+  z-index: var(--z-floating);
+  width: calc(100% - 24px);
+  max-width: 520px;
+}
+
+.floating-audio__yt-host {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floating-audio__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.95rem;
+  background-color: rgba(20, 16, 14, 0.95);
+  color: var(--color-light-text);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+}
+
+.floating-audio__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.floating-audio__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.floating-audio__pulse {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.floating-audio--playing .floating-audio__pulse {
+  background-color: #e03131;
+  box-shadow: 0 0 10px rgba(224, 49, 49, 0.85);
+}
+
+.floating-audio__titles {
+  min-width: 0;
+}
+
+.floating-audio__name {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.floating-audio__status {
+  font-size: 0.76rem;
+  color: var(--color-light-muted);
+}
+
+.floating-audio__icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background-color: transparent;
+  color: var(--color-light-text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.floating-audio__icon-btn:hover {
+  border-color: var(--color-gold-bright);
+  color: var(--color-gold-bright);
+}
+
+.floating-audio__progress-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.floating-audio__time {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  color: var(--color-gold-bright);
+  min-width: 38px;
+}
+
+.floating-audio__seek {
+  flex: 1;
+  accent-color: var(--color-gold);
+  cursor: pointer;
+}
+
+.floating-audio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.floating-audio__btn {
+  min-height: 36px;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(245, 239, 230, 0.25);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-light-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.floating-audio__btn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-bright);
+}
+
+.floating-audio__btn--play {
+  background-color: var(--color-red);
+  border-color: var(--color-gold);
+  color: var(--color-light-text);
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.floating-audio__btn--play:hover {
+  background-color: var(--color-red-dark);
+  color: var(--color-light-text);
+}
+
+.floating-audio__mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 auto;
+  min-height: 42px;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  background-color: rgba(20, 16, 14, 0.94);
+  color: var(--color-gold-bright);
+  border: 1px solid var(--color-gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.floating-audio--collapsed {
+  width: auto;
+}
+
+/* --- Back to top & Footer --- */
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 152px;
+  z-index: var(--z-floating);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-red);
+  color: var(--color-light-text);
+  border: 2px solid var(--color-gold);
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  background-color: var(--color-red-dark);
+}
+
+.site-footer {
+  background-color: var(--color-night);
+  color: var(--color-light-muted);
+  border-top: 2px solid var(--color-gold);
+  padding: var(--space-lg) 0;
+  font-size: 0.88rem;
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.site-footer__brand {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.14em;
+  color: var(--color-gold-bright);
+  margin-bottom: 0.3rem;
+}
+
+/* --------------------------------------------------------------------------
+   ANIMATIONS TÔN TRỌNG prefers-reduced-motion (Modern Web Guidance + Buổi 8)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.18); opacity: 0.65; }
+  }
+
+  @keyframes snowDrift {
+    from { background-position: 0 0; }
+    to { background-position: 80px 320px; }
+  }
+
+  @keyframes stadiumSpin {
+    from { transform: rotateX(var(--stadium-rx)) rotateZ(0deg); }
+    to { transform: rotateX(var(--stadium-rx)) rotateZ(360deg); }
+  }
+
+  /* Hiệu ứng chiếc áo đỏ bay phập phồng trong gió Old Trafford */
+  @keyframes jerseyFlutter {
+    0%, 100% {
+      transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0);
+    }
+    25% {
+      transform: perspective(1000px) rotateY(2.2deg) rotateX(1deg) translateY(-4px);
+    }
+    50% {
+      transform: perspective(1000px) rotateY(-1.8deg) rotateX(-0.8deg) translateY(-2px);
+    }
+    75% {
+      transform: perspective(1000px) rotateY(1.4deg) rotateX(0.6deg) translateY(-5px);
+    }
+  }
+
+  @keyframes fabricSheen {
+    0% { transform: translateX(-110%); }
+    55%, 100% { transform: translateX(120%); }
+  }
+
+  .projector__dot,
+  .badge--pulse {
+    animation: pulseDot 1.6s ease-in-out infinite;
+  }
+
+  .snow-layer--active {
+    animation: snowDrift 14s linear infinite;
+  }
+
+  .stadium-base--spinning {
+    animation: stadiumSpin 18s linear infinite;
+  }
+
+  .jersey-wrapper {
+    animation: jerseyFlutter 4.8s ease-in-out infinite;
+  }
+
+  .jersey__body::after {
+    animation: fabricSheen 5.2s ease-in-out infinite;
+  }
+
+  /* Dịu chuyển động khi người dùng di chuột hoặc đang nhập form */
+  .jersey-wrapper:hover,
+  .jersey-wrapper:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE — MOBILE-FIRST (@media min-width tăng dần gom cuối file)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  .brand__sub {
+    display: block;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+  }
+
+  .hero__title {
+    font-size: 3.4rem;
+  }
+
+  .section-title {
+    font-size: 2.35rem;
+  }
+
+  .munich-memorial {
+    grid-template-columns: 1.25fr 1fr;
+    padding: var(--space-lg);
+  }
+
+  .heritage-pair {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .archive-film {
+    grid-template-columns: 1.15fr 1fr;
+    padding: var(--space-lg);
+  }
+
+  .sketchfab-frame {
+    height: 440px;
+  }
+
+  .slide--active {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .slide__media img {
+    height: 350px;
+  }
+
+  .projector__controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .archive-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .search-box {
+    width: 300px;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .locker-rack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kit-specs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stadium-base {
+    width: 300px;
+    height: 196px;
+  }
+
+  .stand--north,
+  .stand--south {
+    width: 304px;
+  }
+
+  .stand--west,
+  .stand--east {
+    width: 200px;
+    left: -123px;
+  }
+
+  .stand--east {
+    left: auto;
+    right: -123px;
+  }
+
+  .echo-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .jersey-stage {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+
+  .jersey__sleeve {
+    display: block;
+  }
+
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .back-to-top {
+    right: 20px;
+    bottom: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-nav {
+    display: block;
+  }
+
+  .hero__title {
+    font-size: 4.1rem;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .locker-rack {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .locker-showcase {
+    grid-template-columns: 0.95fr 1.35fr;
+  }
+
+  .stadium-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  }
+
+  .media-gallery {
+    grid-template-columns: minmax(290px, 1fr) minmax(0, 1.45fr);
+  }
+
+  .jersey-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+    gap: var(--space-xl);
+  }
+}
+
+/* Trạng thái ẩn đặt cuối file để luôn thắng các rule display của component (Buổi 3: Thứ tự CSS) */
+.is-hidden,
+[hidden] {
+  display: none;
+}
